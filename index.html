@@ -372,6 +372,14 @@ fieldset.fl legend{padding:0;margin-bottom:6px}
   box-shadow:0 6px 22px rgba(0,0,0,.22);max-width:86vw;text-align:center;
 }
 .toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ── 제목 줄바꿈: 한국어 어절 단위로 끊기 ── */
+h1,h2,h3,h4,
+.lead-h,.item .h,.art-h,.body h3,.ask-t,.cmt-h h4,.wr-h,
+.sub-done-t,.sub-card-t,.pc-t,.poll-q,.mast-slogan{
+  word-break:keep-all;
+  overflow-wrap:break-word;
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
