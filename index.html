@@ -42,25 +42,26 @@ body{
 
 /* ── 마스트헤드 (클래식 정론지형 · 딥 네이비 & 골드) ── */
 .mast{
-  padding:calc(10px + env(safe-area-inset-top)) clamp(14px,4.2vw,26px) 0;
+  padding:calc(7px + env(safe-area-inset-top)) clamp(14px,4.2vw,26px) 0;
 }
 .mast-frame{
   background:var(--mast-bg);
   border:2px solid var(--mast-gold);
   border-radius:2px;
-  padding:5px;
-  box-shadow:0 10px 26px rgba(19,34,56,.18);
+  padding:4px 5px;
+  box-shadow:0 6px 18px rgba(19,34,56,.16);
 }
 .mast-inner{
   border:1px solid var(--mast-inner);
-  padding:clamp(14px,4vw,26px) clamp(10px,4vw,28px) clamp(15px,4.2vw,26px);
+  padding:clamp(9px,2.6vw,17px) clamp(10px,4vw,28px) clamp(9px,2.8vw,17px);
   text-align:center;
 }
 .mast-kicker{
-  margin:0 0 clamp(8px,2.4vw,14px);
+  margin:0 0 clamp(4px,1.2vw,7px);
   font-family:'Barlow Condensed',Pretendard,sans-serif;
   font-weight:500;
-  font-size:clamp(9.5px,2.75vw,13.5px);
+  font-size:clamp(9.5px,2.6vw,12.5px);
+  line-height:1.35;
   letter-spacing:.15em;
   color:var(--mast-gold);
   text-transform:uppercase;
@@ -71,8 +72,8 @@ body{
   margin:0;
   font-family:Hahmlet,'Nanum Myeongjo',Georgia,serif;
   font-weight:800;
-  font-size:clamp(42px,15.5vw,88px);
-  line-height:1.06;
+  font-size:clamp(40px,12.8vw,70px);
+  line-height:1.04;
   letter-spacing:.04em;
   text-indent:.04em;
   color:var(--mast-cream);
@@ -80,9 +81,9 @@ body{
 }
 .mast-orn{
   display:flex;align-items:center;justify-content:center;
-  gap:clamp(8px,2.4vw,14px);
+  gap:clamp(6px,2vw,12px);
   width:100%;max-width:640px;
-  margin:clamp(8px,2.2vw,14px) auto clamp(9px,2.4vw,14px);
+  margin:clamp(4px,1.2vw,7px) auto clamp(4px,1.2vw,7px);
 }
 .mast-orn .ln{
   flex:1 1 auto;min-width:18px;height:1px;
@@ -90,15 +91,15 @@ body{
 }
 .mast-orn svg{
   flex:0 0 auto;display:block;
-  width:clamp(10px,3vw,14px);height:auto;
+  width:clamp(8px,2.7vw,12px);height:auto;
   fill:var(--mast-gold);
 }
 .mast-slogan{
   margin:0;
   font-family:Hahmlet,'Nanum Myeongjo',Georgia,serif;
   font-weight:500;
-  font-size:clamp(12.5px,3.5vw,16.5px);
-  line-height:1.5;
+  font-size:clamp(11.8px,3.15vw,15px);
+  line-height:1.45;
   letter-spacing:.01em;
   color:var(--mast-slogan);
   word-break:keep-all;
