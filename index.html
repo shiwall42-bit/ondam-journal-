@@ -5654,6 +5654,10 @@ function renderTabs() {
     return '<button type="button" class="tab" role="tab" aria-selected="' + sel + '" data-act="tab" data-tab="' + esc(t.key) + '">'
       + esc(t.label) + badge + '</button>';
   }).join('');
+  var cur = box.querySelector ? box.querySelector('[aria-selected="true"]') : null;
+  if (cur && cur.scrollIntoView) {
+    try { cur.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {}
+  }
 }
 
 function render(keepScroll) {
