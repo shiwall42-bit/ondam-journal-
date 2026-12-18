@@ -311,6 +311,7 @@ textarea{line-height:1.66;resize:vertical}
   padding:11px 16px;border-radius:3px;
 }
 .btn:active{opacity:.88}
+.btn[disabled]{opacity:.55;cursor:default}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule2)}
 
 /* ── 직접 올리기 ─────────────────────────── */
@@ -3014,6 +3015,8 @@ function subscribeHTML() {
 
 /* ─────────── 기사 제보 ─────────── */
 var TIP_FIELDS = ['요양현장·부당청구', '돌봄·복지용구', '치매·건강', '연금·노후생활', '실버테크·주거', '기타 취재 요청'];
+var TIP_MAIL = 'shiwall42@gmail.com';
+var TIP_ENDPOINT = 'https://formsubmit.co/ajax/' + TIP_MAIL;
 var lastTip = null;
 
 function tipList() {
@@ -3033,6 +3036,55 @@ function tipMailto(t) {
   return 'mailto:shiwall42@gmail.com?subject=' + encodeURIComponent('[온담저널 기사 제보] ' + t.title)
     + '&body=' + encodeURIComponent(tipText(t));
 }
+/* 웹(GitHub Pages 등)에서만 메일 자동 전송. 피클 미니앱 화면은 외부 네트워크가 막혀 있어 기기 저장 + 메일 링크로 넘긴다. */
+function tipWebEnv() {
+  return (typeof location !== 'undefined') && !!location
+    && (location.protocol === 'https:' || location.protocol === 'http:')
+    && (typeof fetch === 'function');
+}
+
+function tipPayload(t) {
+  return {
+    _subject: '[온담저널 기사 제보] ' + t.title,
+    _template: 'table',
+    접수번호: t.id,
+    분야: t.field,
+    제목: t.title,
+    내용: t.body,
+    회신연락처: t.anonymous ? '익명 제보' : (t.contact || '미입력')
+  };
+}
+
+/* 성공하면 true, 실패하면 false로 끝나는 약속을 돌려준다. 자동 전송이 불가능한 환경이면 null. */
+function tipSend(t) {
+  if (!tipWebEnv()) return null;
+  return fetch(TIP_ENDPOINT, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify(tipPayload(t))
+  }).then(function (res) {
+    return res.text().then(function (txt) {
+      var ok = !!res.ok;
+      try {
+        var d = JSON.parse(txt);
+        if (d && (d.success === true || d.success === 'true')) ok = true;
+        else if (d && (d.success === false || d.success === 'false')) ok = false;
+        if (d && typeof d.message === 'string') t.res = d.message.slice(0, 200);
+      } catch (e) {}
+      return ok;
+    });
+  });
+}
+
+function tipBusy(form, on) {
+  if (!form || !form.querySelector) return;
+  var btn = null;
+  try { btn = form.querySelector('button[type="submit"]'); } catch (e) { btn = null; }
+  if (!btn) return;
+  btn.disabled = !!on;
+  btn.textContent = on ? '전송 중...' : '제보 접수하기';
+}
+
 function copyTip(t) {
   var box = document.getElementById('tip-copytext');
   if (box) {
@@ -3049,30 +3101,50 @@ function copyTip(t) {
   toast('제보 내용을 길게 눌러 복사할 수 있습니다');
 }
 
+function tipSummary(t) {
+  return '<div class="sub-sum"><span>접수번호</span><b>' + esc(t.id) + '</b></div>'
+    + '<div class="sub-sum"><span>분야</span><b>' + esc(t.field) + '</b></div>'
+    + '<div class="sub-sum"><span>제목</span><b>' + esc(t.title) + '</b></div>'
+    + '<div class="sub-sum"><span>연락처</span><b>' + (t.anonymous ? '익명 제보 (연락처 미기재)' : esc(t.contact || '미입력')) + '</b></div>';
+}
+
 function tipHTML() {
   var n = tipCount();
   var card;
-  if (lastTip) {
+  if (lastTip && lastTip.sending) {
+    card = '<div class="sub-card sub-done" role="status">'
+      + '<p class="sub-done-t">편집국으로 전송 중...</p>'
+      + '<p class="sub-done-d">제보 내용을 편집국 메일로 보내고 있습니다. 잠시만 기다려 주세요. 제보는 이 기기에 먼저 저장해 두었습니다.</p>'
+      + tipSummary(lastTip)
+      + '</div>';
+  } else if (lastTip && lastTip.sent) {
+    card = '<div class="sub-card sub-done" role="status">'
+      + '<p class="sub-done-t">기사 제보가 편집국 메일로 바로 전달되었습니다.</p>'
+      + '<p class="sub-done-d">보내 주신 제보는 온담저널 편집국 메일(' + TIP_MAIL + ')로 전달되었습니다. 편집국이 확인한 뒤 취재 여부를 검토합니다.</p>'
+      + tipSummary(lastTip)
+      + '<div class="sub-btns">'
+      + '<button type="button" class="btn ghost" data-act="tip-copy">제보 내용 복사</button>'
+      + '<button type="button" class="btn ghost" data-act="tip-reset">새 제보 작성</button></div>'
+      + '<p class="sub-note">제보 내용은 이 기기에도 저장해 두었습니다. 접수번호로 문의하실 수 있습니다.</p>'
+      + '</div>';
+  } else if (lastTip) {
     card = '<div class="sub-card sub-done" role="status">'
       + '<p class="sub-done-t">기사 제보가 접수되었습니다.</p>'
-      + '<p class="sub-done-d">보내 주신 제보는 온담저널 편집국이 확인한 뒤 취재 여부를 검토합니다. 운영자 메일로도 보내 두시면 더 빠르게 전달됩니다.</p>'
-      + '<div class="sub-sum"><span>접수번호</span><b>' + esc(lastTip.id) + '</b></div>'
-      + '<div class="sub-sum"><span>분야</span><b>' + esc(lastTip.field) + '</b></div>'
-      + '<div class="sub-sum"><span>제목</span><b>' + esc(lastTip.title) + '</b></div>'
-      + '<div class="sub-sum"><span>연락처</span><b>' + (lastTip.anonymous ? '익명 제보 (연락처 미기재)' : esc(lastTip.contact || '미입력')) + '</b></div>'
+      + '<p class="sub-done-d">메일 자동 전송이 지금은 되지 않아 제보를 이 기기에 저장했습니다. 아래 「메일로 보내기」를 눌러 편집국 메일로 보내 주세요. 보내 주신 제보는 편집국이 확인한 뒤 취재 여부를 검토합니다.</p>'
+      + tipSummary(lastTip)
       + '<p class="sub-note" style="margin:12px 0 4px;color:var(--soft)">제보 내용 (길게 눌러 복사)</p>'
       + '<pre class="tip-copytext" id="tip-copytext" aria-label="제보 내용">' + esc(tipText(lastTip)) + '</pre>'
       + '<div class="sub-btns"><a class="btn sub-mail" href="' + esc(tipMailto(lastTip)) + '">메일로 보내기</a>'
       + '<button type="button" class="btn ghost" data-act="tip-copy">제보 내용 복사</button>'
       + '<button type="button" class="btn ghost" data-act="tip-reset">새 제보 작성</button></div>'
-      + '<p class="sub-note">제보 내용은 이 기기에 저장되었습니다. 운영자 메일(shiwall42@gmail.com)로 보내 두시면 편집국이 어느 기기에서든 확인할 수 있습니다.</p>'
+      + '<p class="sub-note">제보 내용은 이 기기에 저장되었습니다. 운영자 메일(' + TIP_MAIL + ')로 보내 두시면 편집국이 어느 기기에서든 확인할 수 있습니다.</p>'
       + '</div>';
   } else {
     var opts = TIP_FIELDS.map(function (f) { return '<option value="' + esc(f) + '">' + esc(f) + '</option>'; }).join('');
     card = '<form class="sform" data-form="tip" novalidate>'
       + '<div class="sub-card">'
       + '<p class="sub-card-t">기사 제보 보내기</p>'
-      + '<p class="sub-card-d">요양현장의 부당청구, 돌봄·복지용구의 문제, 치매·건강·연금·실버테크 소식 등 취재가 필요한 내용을 알려 주세요. 접수된 제보는 편집국이 확인한 뒤 기사화 여부를 정합니다.</p>'
+      + '<p class="sub-card-d">요양현장의 부당청구, 돌봄·복지용구의 문제, 치매·건강·연금·실버테크 소식 등 취재가 필요한 내용을 알려 주세요. 「제보 접수하기」를 누르면 편집국으로 바로 전달되며, 확인한 뒤 기사화 여부를 정합니다.</p>'
       + '<label class="fl">제보 분야<select name="tipfield">' + opts + '</select></label>'
       + '<label class="fl" style="margin-top:12px">제보 제목<input name="tiptitle" type="text" maxlength="80" placeholder="예: 우리 동네 요양원 부당청구 의심"></label>'
       + '<label class="fl" style="margin-top:12px">제보 내용<textarea name="tipbody" rows="7" maxlength="2000" placeholder="언제, 어디서, 어떤 일이 있었는지 알려 주세요."></textarea></label>'
@@ -3080,12 +3152,13 @@ function tipHTML() {
       + '<label class="chk sub-cons"><input type="checkbox" name="tipanon"><span>익명으로 제보합니다. 연락처를 남기지 않아도 접수됩니다.</span></label>'
       + '<p class="form-err" role="alert" style="margin-top:10px"></p>'
       + '<div class="sub-btns"><button class="btn" type="submit">제보 접수하기</button></div>'
+      + '<p class="sub-note">제보는 메일 발송 서비스(FormSubmit)를 거쳐 편집국 메일(' + TIP_MAIL + ')로 전달되고, 이 기기에도 저장됩니다. 익명 제보도 접수됩니다.</p>'
       + (n ? '<p class="sub-count">이 기기에 접수된 제보 ' + n + '건</p>' : '')
       + '</div></form>';
   }
   return '<div class="wrap narrow">'
     + '<div class="secbar"><span>독자 기사 제보</span><span class="r">취재 제안 · 제보</span></div>'
-    + '<p class="lede">현장의 이야기를 편집국에 보내 주세요. 접수된 제보는 이 기기에 저장되고, 메일로도 보내실 수 있습니다.</p>'
+    + '<p class="lede">현장의 이야기를 편집국에 보내 주세요. 제보 접수하기를 누르면 편집국 메일로 바로 전달됩니다.</p>'
     + card
     + '</div>';
 }
@@ -3120,13 +3193,39 @@ function addTip(form) {
     anonymous: anonymous,
     at: new Date().toISOString()
   };
+  rec.sent = false;
+  rec.sending = false;
   wr('tip_' + rec.id, rec);
   var list = tipList();
   list.unshift(rec.id);
   wr('tip_index', list);
+
+  var job = null;
+  try { job = tipSend(rec); } catch (e) { job = null; }
+  if (!job) {
+    /* 미니앱 화면처럼 외부 네트워크가 없는 곳: 기기 저장 + 메일로 보내기 폴백 */
+    lastTip = rec;
+    render(true);
+    toast('기사 제보가 접수되었습니다');
+    return;
+  }
+
+  rec.sending = true;
   lastTip = rec;
-  render(true);
-  toast('기사 제보가 접수되었습니다');
+  tipBusy(form, true);
+  job.then(function (ok) {
+    rec.sending = false;
+    rec.sent = !!ok;
+    wr('tip_' + rec.id, rec);
+    if (lastTip && lastTip.id === rec.id) render(true);
+    toast(ok ? '기사 제보가 편집국 메일로 바로 전달되었습니다' : '자동 전송이 되지 않아 기기에 저장했습니다');
+  })['catch'](function () {
+    rec.sending = false;
+    rec.sent = false;
+    wr('tip_' + rec.id, rec);
+    if (lastTip && lastTip.id === rec.id) render(true);
+    toast('자동 전송이 되지 않아 기기에 저장했습니다');
+  });
 }
 
 /* ─────────── 그리기 ─────────── */
