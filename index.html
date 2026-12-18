@@ -3017,7 +3017,8 @@ function subscribeHTML() {
 var TIP_FIELDS = ['요양현장·부당청구', '돌봄·복지용구', '치매·건강', '연금·노후생활', '실버테크·주거', '기타 취재 요청'];
 var TIP_MAIL = 'shiwall42@gmail.com';
 var TIP_ENDPOINT = 'https://formsubmit.co/' + TIP_MAIL;
-var TIP_TIMEOUT_MS = 12000;
+var TIP_TIMEOUT_MS = 60000;
+var TIP_SLOW_MS = 8000;
 var lastTip = null;
 
 function tipList() {
@@ -3068,6 +3069,7 @@ function tipFormBody(t) {
 function tipJudge(status, txt) {
   var s = String(txt || '').toLowerCase();
   if (s.indexOf('unable to submit') >= 0) return { ok: false, why: 'unable' };
+  if (s.indexOf('activation') >= 0) return { ok: false, why: 'activation' };
   if (status >= 200 && status < 300 && (s.indexOf('thank you') >= 0 || s.indexOf('successfully') >= 0)) {
     return { ok: true, why: 'sent' };
   }
@@ -3240,13 +3242,20 @@ function addTip(form) {
   rec.sending = true;
   lastTip = rec;
   tipBusy(form, true);
+  var slow = setTimeout(function () {
+    if (lastTip && lastTip.id === rec.id && lastTip.sending) {
+      toast('편집국 메일로 보내는 중입니다. 잠시만 기다려 주세요');
+    }
+  }, TIP_SLOW_MS);
   job.then(function (ok) {
+    if (slow) { clearTimeout(slow); slow = 0; }
     rec.sending = false;
     rec.sent = !!ok;
     wr('tip_' + rec.id, rec);
     if (lastTip && lastTip.id === rec.id) render(true);
     toast(ok ? '기사 제보가 편집국 메일로 바로 전달되었습니다' : '자동 전송이 되지 않아 기기에 저장했습니다');
   })['catch'](function () {
+    if (slow) { clearTimeout(slow); slow = 0; }
     rec.sending = false;
     rec.sent = false;
     wr('tip_' + rec.id, rec);
