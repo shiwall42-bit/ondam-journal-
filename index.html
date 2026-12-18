@@ -174,9 +174,9 @@ body{
 .item .h{
   font-family:Hahmlet,'Nanum Myeongjo',Georgia,serif;font-weight:600;
   font-size:18.5px;line-height:1.4;letter-spacing:-.02em;margin:0 0 5px;
+  word-break:keep-all;overflow-wrap:break-word;
 }
-.item .deck{font-size:13.8px;line-height:1.68;color:var(--soft);margin:0 0 7px;word-break:keep-all;
-  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.item .deck{font-size:13.8px;line-height:1.68;color:var(--soft);margin:0 0 7px;word-break:keep-all}
 .meta{font-size:11px;color:var(--muted);letter-spacing:.01em}
 .lead .meta{margin-top:2px}
 
@@ -252,22 +252,11 @@ body{
 .fig img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--paper2);border-radius:2px}
 .fig figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:3px 10px;padding:6px 0 0;font-size:11px;line-height:1.55;color:var(--soft);letter-spacing:-.005em;word-break:keep-all}
 .fig .fig-cap{flex:1 1 200px;min-width:0}
-.fig .fig-src{flex:0 1 auto;font-size:10.5px;color:var(--muted);white-space:nowrap}
+.fig .fig-src{flex:0 1 auto;font-size:10.5px;color:var(--muted);white-space:normal}
 .lead-fig{margin:0 0 12px}
 .lead-fig figcaption{border-bottom:1px solid var(--rule);padding-bottom:10px}
-.item-in{display:flex;gap:12px;align-items:flex-start}
-.item-txt{flex:1 1 auto;min-width:0}
-.item-fig{flex:0 0 32%;max-width:180px;margin:2px 0 0}
-.item-fig img{aspect-ratio:16/9;object-fit:cover}
-.item-fig figcaption{justify-content:flex-end;padding-top:4px;font-size:9.5px;line-height:1.4}
-.item-fig .fig-src{font-size:9.5px;color:var(--muted);white-space:normal;text-align:right}
 .art-fig{margin:0 0 22px}
 .art-fig figcaption{border-bottom:1px solid var(--rule);padding-bottom:10px}
-@media (max-width:420px){
-  .item-in{gap:10px}
-  .item-fig{flex-basis:31%;max-width:132px}
-  .item-fig .fig-src{font-size:9px}
-}
 
 
 /* ── 투표 ───────────────────────────────── */
@@ -2971,12 +2960,10 @@ function frontHTML() {
     + '</article>';
   var rest = arts.slice(1).map(function (a) {
     var b = a.custom ? '<span class="badge">경진님 기고</span>' : '';
-    var fig = figHTML(a, 'item-fig', false);
     var bodyHTML = '<p class="kick"><span class="cat">' + esc(a.cat) + '</span><span class="dot">·</span><span class="dt">' + esc(a.date) + '</span>' + b + '</p>'
       + '<h3 class="h">' + esc(a.title) + '</h3>'
       + '<p class="deck">' + esc(a.deck) + '</p>'
       + '<p class="meta">' + esc(metaOf(a)) + '</p>';
-    if (fig) bodyHTML = '<div class="item-in"><div class="item-txt">' + bodyHTML + '</div>' + fig + '</div>';
     return '<article class="item" data-act="open" data-id="' + esc(a.id) + '" role="button" tabindex="0" aria-label="' + esc(a.title) + '">'
       + bodyHTML
       + '</article>';
