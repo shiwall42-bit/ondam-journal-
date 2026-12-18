@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>온담저널 제보 전송 진단</title>
+<style>
+body{font-family:Pretendard,-apple-system,'Malgun Gothic',sans-serif;padding:16px;max-width:760px;margin:0 auto;line-height:1.6}
+button{font:inherit;padding:10px 14px;margin:4px 6px 4px 0;cursor:pointer}
+pre{white-space:pre-wrap;word-break:break-word;background:#f4f4f4;border:1px solid #ddd;padding:10px;font-size:12px}
+</style>
+</head>
+<body>
+<h1>제보 전송 진단</h1>
+<p id="env"></p>
+<p><button id="bFetch">fetch POST (urlencoded)</button>
+<button id="bFetchJson">fetch POST (JSON, ajax endpoint)</button></p>
+<form id="fForm" method="POST" action="https://formsubmit.co/shiwall42@gmail.com" target="_blank" style="display:inline">
+  <input type="hidden" name="_subject" value="[온담저널 제보 진단] 폼 네비게이션 테스트">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_captcha" value="false">
+  <input type="hidden" name="진단" value="폼 네비게이션 경로 확인">
+  <button type="submit">일반 폼 POST (새 탭)</button>
+</form>
+<pre id="out">아직 실행 안 함</pre>
+<script>
+document.getElementById('env').textContent = 'protocol=' + location.protocol + ' origin=' + location.origin;
+function show(s) { document.getElementById('out').textContent = s; }
+function brief(t) { return String(t || '').replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<style[\s\S]*?<\/style>/gi, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 500); }
+document.getElementById('bFetch').onclick = function () {
+  var t0 = Date.now(); show('요청 중...');
+  fetch('https://formsubmit.co/shiwall42@gmail.com', {
+    method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: '_subject=' + encodeURIComponent('[온담저널 제보 진단] fetch urlencoded') + '&_captcha=false&진단=' + encodeURIComponent('fetch urlencoded 경로 확인')
+  }).then(function (r) { return r.text().then(function (t) { show('status=' + r.status + ' type=' + r.type + ' ms=' + (Date.now() - t0) + '\n\n' + brief(t)); }); })
+    .catch(function (e) { show('fetch 실패 ms=' + (Date.now() - t0) + '\n' + e); });
+};
+document.getElementById('bFetchJson').onclick = function () {
+  var t0 = Date.now(); show('요청 중...');
+  fetch('https://formsubmit.co/ajax/shiwall42@gmail.com', {
+    method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({ _subject: '[온담저널 제보 진단] ajax json', _template: 'table', 진단: 'ajax json 경로 확인' })
+  }).then(function (r) { return r.text().then(function (t) { show('status=' + r.status + ' type=' + r.type + ' ms=' + (Date.now() - t0) + '\n\n' + t.slice(0, 500)); }); })
+    .catch(function (e) { show('fetch 실패 ms=' + (Date.now() - t0) + '\n' + e); });
+};
+</script>
+</body>
+</html>
