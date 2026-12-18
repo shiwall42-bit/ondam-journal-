@@ -3016,7 +3016,8 @@ function subscribeHTML() {
 /* ─────────── 기사 제보 ─────────── */
 var TIP_FIELDS = ['요양현장·부당청구', '돌봄·복지용구', '치매·건강', '연금·노후생활', '실버테크·주거', '기타 취재 요청'];
 var TIP_MAIL = 'shiwall42@gmail.com';
-var TIP_ENDPOINT = 'https://formsubmit.co/ajax/' + TIP_MAIL;
+var TIP_ENDPOINT = 'https://formsubmit.co/' + TIP_MAIL;
+var TIP_TIMEOUT_MS = 12000;
 var lastTip = null;
 
 function tipList() {
@@ -3043,36 +3044,62 @@ function tipWebEnv() {
     && (typeof fetch === 'function');
 }
 
-function tipPayload(t) {
-  return {
-    _subject: '[온담저널 기사 제보] ' + t.title,
-    _template: 'table',
-    접수번호: t.id,
-    분야: t.field,
-    제목: t.title,
-    내용: t.body,
-    회신연락처: t.anonymous ? '익명 제보' : (t.contact || '미입력')
-  };
+/* 제보 필드를 FormSubmit 일반 폼 전송 형식(application/x-www-form-urlencoded)으로 묶는다.
+   JSON 본문은 사전요청(preflight)이 붙어 막히는 경우가 있어, 단순 요청인 폼 인코딩을 쓴다. */
+function tipFormBody(t) {
+  var pairs = [
+    ['_subject', '[온담저널 기사 제보] ' + t.title],
+    ['_template', 'table'],
+    ['_captcha', 'false'],
+    ['접수번호', t.id],
+    ['분야', t.field],
+    ['제목', t.title],
+    ['내용', t.body],
+    ['회신연락처', t.anonymous ? '익명 제보' : (t.contact || '미입력')]
+  ];
+  var out = [];
+  for (var i = 0; i < pairs.length; i++) {
+    out.push(encodeURIComponent(pairs[i][0]) + '=' + encodeURIComponent(pairs[i][1]));
+  }
+  return out.join('&');
+}
+
+/* 응답 페이지로 성공 여부를 판단한다. FormSubmit은 성공하면 감사 페이지를, 실패하면 오류 페이지를 돌려준다. */
+function tipJudge(status, txt) {
+  var s = String(txt || '').toLowerCase();
+  if (s.indexOf('unable to submit') >= 0) return { ok: false, why: 'unable' };
+  if (status >= 200 && status < 300 && (s.indexOf('thank you') >= 0 || s.indexOf('successfully') >= 0)) {
+    return { ok: true, why: 'sent' };
+  }
+  return { ok: false, why: 'http' + status };
 }
 
 /* 성공하면 true, 실패하면 false로 끝나는 약속을 돌려준다. 자동 전송이 불가능한 환경이면 null. */
 function tipSend(t) {
   if (!tipWebEnv()) return null;
-  return fetch(TIP_ENDPOINT, {
+  var opts = {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-    body: JSON.stringify(tipPayload(t))
-  }).then(function (res) {
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: tipFormBody(t)
+  };
+  var ctl = null, timer = 0;
+  if (typeof AbortController === 'function') {
+    ctl = new AbortController();
+    opts.signal = ctl.signal;
+    timer = setTimeout(function () { try { ctl.abort(); } catch (e) {} }, TIP_TIMEOUT_MS);
+  }
+  function done() { if (timer) { clearTimeout(timer); timer = 0; } }
+  return fetch(TIP_ENDPOINT, opts).then(function (res) {
     return res.text().then(function (txt) {
-      var ok = !!res.ok;
-      try {
-        var d = JSON.parse(txt);
-        if (d && (d.success === true || d.success === 'true')) ok = true;
-        else if (d && (d.success === false || d.success === 'false')) ok = false;
-        if (d && typeof d.message === 'string') t.res = d.message.slice(0, 200);
-      } catch (e) {}
-      return ok;
+      done();
+      var v = tipJudge(res.status, txt);
+      t.res = v.why;
+      return v.ok;
     });
+  }, function (err) {
+    done();
+    t.res = 'neterr';
+    throw err;
   });
 }
 
