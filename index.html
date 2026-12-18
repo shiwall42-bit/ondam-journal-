@@ -224,6 +224,28 @@ body{
 .src li{position:relative;padding-left:11px;font-size:12.3px;line-height:1.62;color:var(--soft);margin-bottom:4px}
 .src li::before{content:"·";position:absolute;left:0;color:var(--terra)}
 .art-foot{margin:30px 0 0;border-top:1px solid var(--rule)}
+/* ── 기사 이미지(figure) ─────────────────── */
+.fig{margin:0}
+.fig img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--paper2);border-radius:2px}
+.fig figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:3px 10px;padding:6px 0 0;font-size:11px;line-height:1.55;color:var(--soft);letter-spacing:-.005em;word-break:keep-all}
+.fig .fig-cap{flex:1 1 200px;min-width:0}
+.fig .fig-src{flex:0 1 auto;font-size:10.5px;color:var(--muted);white-space:nowrap}
+.lead-fig{margin:0 0 12px}
+.lead-fig figcaption{border-bottom:1px solid var(--rule);padding-bottom:10px}
+.item-in{display:flex;gap:12px;align-items:flex-start}
+.item-txt{flex:1 1 auto;min-width:0}
+.item-fig{flex:0 0 32%;max-width:180px;margin:2px 0 0}
+.item-fig img{aspect-ratio:16/9;object-fit:cover}
+.item-fig figcaption{justify-content:flex-end;padding-top:4px;font-size:9.5px;line-height:1.4}
+.item-fig .fig-src{font-size:9.5px;color:var(--muted);white-space:normal;text-align:right}
+.art-fig{margin:0 0 22px}
+.art-fig figcaption{border-bottom:1px solid var(--rule);padding-bottom:10px}
+@media (max-width:420px){
+  .item-in{gap:10px}
+  .item-fig{flex-basis:31%;max-width:132px}
+  .item-fig .fig-src{font-size:9px}
+}
+
 
 /* ── 투표 ───────────────────────────────── */
 .poll{border:1px solid var(--rule2);background:var(--card);border-radius:4px;padding:15px 15px 13px;margin:32px 0 0}
@@ -440,6 +462,9 @@ var ARTICLES = [
     "author": "온담저널 편집국",
     "date": "2026.12.18 17:10",
     "read": "읽기 약 13분",
+    "img": "https://shiwall42-bit.github.io/ondam-journal-/assets/a20.jpg",
+    "imgAlt": "빈 대기실과 접수대에 홀로 서 있는 치매안심센터 간호사",
+    "imgSource": "이미지: 온담저널 제작 (참고용 일러스트 · 기사 주제 시각화)",
     "body": [
       {
         "t": "p",
@@ -938,6 +963,9 @@ var ARTICLES = [
     "author": "온담저널 편집국",
     "date": "2026.12.18 17:21",
     "read": "읽기 약 12분",
+    "img": "https://shiwall42-bit.github.io/ondam-journal-/assets/a21.jpg",
+    "imgAlt": "현관 벽의 비상호출장치와 이삿짐 상자, 지팡이가 놓인 고령자 주택",
+    "imgSource": "이미지: 온담저널 제작 (참고용 일러스트 · 기사 주제 시각화)",
     "body": [
       {
         "t": "p",
@@ -1305,6 +1333,9 @@ var ARTICLES = [
     "author": "온담저널 편집국",
     "date": "2026.12.18 16:00",
     "read": "읽기 약 12분",
+    "img": "https://shiwall42-bit.github.io/ondam-journal-/assets/a17.jpg",
+    "imgAlt": "전동침대·휠체어·보행기·목욕리프트가 나란히 놓인 복지용구 전시실",
+    "imgSource": "이미지: 온담저널 제작 (참고용 일러스트 · 기사 주제 시각화)",
     "body": [
       {
         "t": "p",
@@ -1549,6 +1580,9 @@ var ARTICLES = [
     "author": "온담저널 편집국",
     "date": "2026.12.18 16:00",
     "read": "읽기 약 13분",
+    "img": "https://shiwall42-bit.github.io/ondam-journal-/assets/a18.jpg",
+    "imgAlt": "소독 장갑을 끼고 대여용 휠체어를 닦는 직원과 소독 장비",
+    "imgSource": "이미지: 온담저널 제작 (참고용 일러스트 · 기사 주제 시각화)",
     "body": [
       {
         "t": "p",
@@ -1766,6 +1800,9 @@ var ARTICLES = [
     "author": "온담저널 편집국",
     "date": "2026.12.18 16:00",
     "read": "읽기 약 13분",
+    "img": "https://shiwall42-bit.github.io/ondam-journal-/assets/a19.jpg",
+    "imgAlt": "요양시설 방 침대 끝에 홀로 앉아 있는 노인, 멀리 세워진 보행기",
+    "imgSource": "이미지: 온담저널 제작 (참고용 일러스트 · 기사 주제 시각화)",
     "body": [
       {
         "t": "p",
@@ -2013,6 +2050,9 @@ var ARTICLES = [
     "author": "온담저널 편집국",
     "date": "2026.12.18 15:16",
     "read": "읽기 약 14분",
+    "img": "https://shiwall42-bit.github.io/ondam-journal-/assets/a16.jpg",
+    "imgAlt": "행정복지센터 창구에서 노부부와 상담하는 복지 담당 직원",
+    "imgSource": "이미지: 온담저널 제작 (참고용 일러스트 · 기사 주제 시각화)",
     "body": [
       {
         "t": "p",
@@ -2469,6 +2509,9 @@ var ARTICLES = [
     "author": "온담저널 편집국",
     "date": "2026.12.18 11:12",
     "read": "읽기 약 13분",
+    "img": "https://shiwall42-bit.github.io/ondam-journal-/assets/a15.jpg",
+    "imgAlt": "공원 산책로에서 조끼를 입고 쓰레기를 줍는 노인 일자리 참여자들",
+    "imgSource": "이미지: 온담저널 제작 (참고용 일러스트 · 기사 주제 시각화)",
     "body": [
       {
         "t": "p",
@@ -2919,6 +2962,9 @@ var ARTICLES = [
     "author": "온담저널 편집국",
     "date": "2026.12.18 07:10",
     "read": "읽기 약 12분",
+    "img": "https://shiwall42-bit.github.io/ondam-journal-/assets/a14.jpg",
+    "imgAlt": "요양병원 병실에서 환자의 손을 잡아 주는 간병인",
+    "imgSource": "이미지: 온담저널 제작 (참고용 일러스트 · 기사 주제 시각화)",
     "body": [
       {
         "t": "p",
@@ -3314,6 +3360,9 @@ var ARTICLES = [
     "author": "온담저널 편집국",
     "date": "2026.12.17 17:06",
     "read": "읽기 약 11분",
+    "img": "https://shiwall42-bit.github.io/ondam-journal-/assets/a13.jpg",
+    "imgAlt": "부엌 식탁에서 통장을 들여다보는 노인과 계산기·돈",
+    "imgSource": "이미지: 온담저널 제작 (참고용 일러스트 · 기사 주제 시각화)",
     "body": [
       {
         "t": "p",
@@ -3634,6 +3683,9 @@ var ARTICLES = [
     "author": "온담저널 편집국",
     "date": "2026.12.17 15:07",
     "read": "읽기 약 12분",
+    "img": "https://shiwall42-bit.github.io/ondam-journal-/assets/a12.jpg",
+    "imgAlt": "요양시설 복도에 서서 수건 바구니를 든 요양보호사",
+    "imgSource": "이미지: 온담저널 제작 (참고용 일러스트 · 기사 주제 시각화)",
     "body": [
       {
         "t": "p",
@@ -3950,6 +4002,9 @@ var ARTICLES = [
     "author": "온담저널 편집국",
     "date": "2026.12.17 11:17",
     "read": "읽기 약 9분",
+    "img": "https://shiwall42-bit.github.io/ondam-journal-/assets/a11.jpg",
+    "imgAlt": "작은 방 아랫목에서 전기난로를 곁에 두고 통장을 보는 노인",
+    "imgSource": "이미지: 온담저널 제작 (참고용 일러스트 · 기사 주제 시각화)",
     "body": [
       {
         "t": "p",
@@ -4345,6 +4400,9 @@ var ARTICLES = [
     "author": "온담저널 편집국",
     "date": "2026.12.17 09:26",
     "read": "읽기 약 10분",
+    "img": "https://shiwall42-bit.github.io/ondam-journal-/assets/a0.jpg",
+    "imgAlt": "집에서 어르신께 식사를 챙겨 드리는 방문요양 요양보호사",
+    "imgSource": "이미지: 온담저널 제작 (참고용 일러스트 · 기사 주제 시각화)",
     "body": [
       {
         "t": "p",
@@ -4626,6 +4684,9 @@ var ARTICLES = [
     "author": "온담저널 편집국",
     "date": "2026.12.17 08:52",
     "read": "읽기 약 7분",
+    "img": "https://shiwall42-bit.github.io/ondam-journal-/assets/a1.jpg",
+    "imgAlt": "식탁에서 계산기와 동전 옆으로 고지서를 살펴보는 어르신의 손",
+    "imgSource": "이미지: 온담저널 제작 (참고용 일러스트 · 기사 주제 시각화)",
     "body": [
       {
         "t": "p",
@@ -4821,6 +4882,9 @@ var ARTICLES = [
     "author": "온담저널 편집국",
     "date": "2026.12.17 08:52",
     "read": "읽기 약 8분",
+    "img": "https://shiwall42-bit.github.io/ondam-journal-/assets/a2.jpg",
+    "imgAlt": "욕실 벽의 안전 손잡이를 잡은 어르신의 손과 샤워 의자",
+    "imgSource": "이미지: 온담저널 제작 (참고용 일러스트 · 기사 주제 시각화)",
     "body": [
       {
         "t": "p",
@@ -5041,6 +5105,9 @@ var ARTICLES = [
     "author": "온담저널 편집국",
     "date": "2026.12.17 08:52",
     "read": "읽기 약 6분",
+    "img": "https://shiwall42-bit.github.io/ondam-journal-/assets/a3.jpg",
+    "imgAlt": "집을 찾아가 노부부와 상담하는 장기요양 등급 조사원",
+    "imgSource": "이미지: 온담저널 제작 (참고용 일러스트 · 기사 주제 시각화)",
     "body": [
       {
         "t": "p",
@@ -5182,6 +5249,9 @@ var ARTICLES = [
     "author": "온담저널 편집국",
     "date": "2026.12.17 08:52",
     "read": "읽기 약 7분",
+    "img": "https://shiwall42-bit.github.io/ondam-journal-/assets/a4.jpg",
+    "imgAlt": "책상에서 신청서를 작성하는 어르신의 손과 도장·안경",
+    "imgSource": "이미지: 온담저널 제작 (참고용 일러스트 · 기사 주제 시각화)",
     "body": [
       {
         "t": "p",
@@ -5466,6 +5536,27 @@ function commentsHTML(a) {
     + '</form></div>';
 }
 
+function shortSrc(s) {
+  s = String(s || '');
+  var i = s.indexOf(' (');
+  return i > 0 ? s.slice(0, i) : s;
+}
+function figHTML(a, cls, showAlt) {
+  if (!a || !a.img) return '';
+  var alt = a.imgAlt || a.title || '';
+  var fb = (!a.custom && /^https?:/i.test(String(a.img))) ? ('assets/' + a.id + '.jpg') : '';
+  var cap = '';
+  if (showAlt && a.imgAlt) cap += '<span class="fig-cap">' + esc(a.imgAlt) + '</span>';
+  if (a.imgSource) cap += '<span class="fig-src">' + esc(showAlt ? a.imgSource : shortSrc(a.imgSource)) + '</span>';
+  return '<figure class="fig ' + cls + '">'
+    + '<img src="' + esc(a.img) + '" alt="' + esc(alt) + '"'
+    + (fb ? ' data-fb="' + esc(fb) + '"' : '')
+    + (showAlt ? '' : ' loading="lazy"')
+    + ' decoding="async">'
+    + (cap ? '<figcaption>' + cap + '</figcaption>' : '')
+    + '</figure>';
+}
+
 function articleHTML(a) {
   var v = rd('vote_' + a.id, null);
   var cc = commentsOf(a.id).length;
@@ -5478,6 +5569,7 @@ function articleHTML(a) {
     + '<p class="kick"><span class="cat">' + esc(a.cat) + '</span><span class="dot">·</span><span class="dt">' + esc(a.date) + '</span>' + badge + '</p>'
     + '<h2 class="art-h">' + esc(a.title) + '</h2>'
     + '<p class="art-deck">' + rich(a.deck) + '</p>'
+    + figHTML(a, 'art-fig', true)
     + '<div class="byline"><span>' + esc(a.author || '온담저널 편집국') + '</span><span class="sep">|</span>'
     + '<span>' + esc(readLabel(a.read)) + '</span><span class="sep">|</span>'
     + '<span>의견 ' + cc + '</span><span class="sep">|</span>'
@@ -5513,15 +5605,19 @@ function frontHTML() {
     + '<p class="kick"><span class="cat">' + esc(lead.cat) + '</span><span class="dot">·</span><span class="dt">' + esc(lead.date) + '</span>' + leadBadge + '</p>'
     + '<h2 class="lead-h">' + esc(lead.title) + '</h2>'
     + '<p class="deck">' + esc(lead.deck) + '</p>'
+    + figHTML(lead, 'lead-fig', true)
     + '<p class="meta">' + esc(metaOf(lead)) + '</p>'
     + '</article>';
   var rest = arts.slice(1).map(function (a) {
     var b = a.custom ? '<span class="badge">경진님 기고</span>' : '';
-    return '<article class="item" data-act="open" data-id="' + esc(a.id) + '" role="button" tabindex="0" aria-label="' + esc(a.title) + '">'
-      + '<p class="kick"><span class="cat">' + esc(a.cat) + '</span><span class="dot">·</span><span class="dt">' + esc(a.date) + '</span>' + b + '</p>'
+    var fig = figHTML(a, 'item-fig', false);
+    var bodyHTML = '<p class="kick"><span class="cat">' + esc(a.cat) + '</span><span class="dot">·</span><span class="dt">' + esc(a.date) + '</span>' + b + '</p>'
       + '<h3 class="h">' + esc(a.title) + '</h3>'
       + '<p class="deck">' + esc(a.deck) + '</p>'
-      + '<p class="meta">' + esc(metaOf(a)) + '</p>'
+      + '<p class="meta">' + esc(metaOf(a)) + '</p>';
+    if (fig) bodyHTML = '<div class="item-in"><div class="item-txt">' + bodyHTML + '</div>' + fig + '</div>';
+    return '<article class="item" data-act="open" data-id="' + esc(a.id) + '" role="button" tabindex="0" aria-label="' + esc(a.title) + '">'
+      + bodyHTML
       + '</article>';
   }).join('');
   return '<div class="wrap">'
@@ -5579,6 +5675,8 @@ function writeHTML() {
     + '<label class="fl">요약 (한두 문장)<textarea name="summary" rows="2" maxlength="220" placeholder="기사 첫머리에 실릴 요약입니다."></textarea></label>'
     + '<label class="fl">본문<textarea name="body" rows="9" placeholder="빈 줄로 문단을 나눕니다."></textarea></label>'
     + '<label class="fl">필자<input name="author" type="text" maxlength="20" placeholder="경진님"></label>'
+    + '<label class="fl">이미지 URL (선택)<input name="imgurl" type="text" maxlength="300" inputmode="url" placeholder="https://… (비우면 사진 없이 올라갑니다)"></label>'
+    + '<label class="fl">이미지 출처 (선택)<input name="imgsource" type="text" maxlength="80" placeholder="예: 이미지: 온담저널 제작 (참고용 일러스트)"></label>'
     + '<p class="form-err" role="alert"></p>'
     + '<div class="wbtns"><button class="btn" type="submit">지면에 올리기</button><button class="btn ghost" type="reset">지우기</button></div>'
     + '</form>'
@@ -5683,6 +5781,15 @@ function render(keepScroll) {
     html = frontHTML();
   }
   view.innerHTML = html;
+  var fbImgs = view.querySelectorAll ? view.querySelectorAll('img[data-fb]') : [];
+  for (var fi = 0; fi < fbImgs.length; fi++) {
+    (function (im) {
+      im.addEventListener('error', function () {
+        var fb = im.getAttribute('data-fb');
+        if (fb && im.getAttribute('src') !== fb) im.setAttribute('src', fb);
+      });
+    })(fbImgs[fi]);
+  }
   if (keepScroll) window.scrollTo(0, y);
   else window.scrollTo(0, 0);
 }
@@ -5759,6 +5866,8 @@ function saveArticle(form) {
   var sumEl = form.querySelector('[name="summary"]');
   var bodyEl = form.querySelector('[name="body"]');
   var authEl = form.querySelector('[name="author"]');
+  var imgUrlEl = form.querySelector('[name="imgurl"]');
+  var imgSrcEl = form.querySelector('[name="imgsource"]');
   var err = form.querySelector('.form-err');
   var title = (titleEl && titleEl.value ? titleEl.value : '').trim();
   var body = (bodyEl && bodyEl.value ? bodyEl.value : '').trim();
@@ -5770,6 +5879,13 @@ function saveArticle(form) {
   if (body.length < 10) {
     if (err) err.textContent = '본문을 10자 이상 적어 주세요.';
     if (bodyEl) bodyEl.focus();
+    return;
+  }
+  var imgUrl = (imgUrlEl && imgUrlEl.value ? imgUrlEl.value.trim() : '');
+  var imgSrc = (imgSrcEl && imgSrcEl.value ? imgSrcEl.value.trim() : '');
+  if (imgUrl && !/^(https?:\/\/|assets\/)/.test(imgUrl)) {
+    if (err) err.textContent = '이미지 URL은 https://로 시작하는 주소나 assets/… 경로만 넣을 수 있습니다.';
+    if (imgUrlEl) imgUrlEl.focus();
     return;
   }
   var blocks = body.split(/\n{2,}/).map(function (s) { return s.trim(); }).filter(Boolean)
@@ -5787,6 +5903,9 @@ function saveArticle(form) {
     custom: true,
     body: blocks,
     source: [],
+    img: imgUrl || '',
+    imgAlt: imgUrl ? title.slice(0, 80) : '',
+    imgSource: imgUrl ? (imgSrc || '이미지: 직접 올림 (출처 미기재)') : '',
     poll: {
       q: '이 기사가 도움이 되셨나요?',
       options: [
