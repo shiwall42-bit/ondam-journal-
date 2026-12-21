@@ -179,6 +179,7 @@ body{
 .item .deck{font-size:13.8px;line-height:1.68;color:var(--soft);margin:0 0 7px;word-break:keep-all}
 .meta{font-size:11px;color:var(--muted);letter-spacing:.01em}
 .lead .meta{margin-top:2px}
+.more-note{grid-column:1 / -1;margin:16px 0 0;font-size:12.5px;line-height:1.6;color:var(--soft);letter-spacing:-.01em;word-break:keep-all;text-align:center}
 
 @media (min-width:820px){
   .lead-h{font-size:40px}
@@ -3975,8 +3976,12 @@ function askStrip() {
     + '</div>';
 }
 
+/* ‘전체’ 탭 첫 화면에는 최신 기사만 이 수만큼 보여 주고, 나머지는 카테고리 탭에서 본다 */
+var FRONT_LIMIT = 10;
+
 function frontHTML() {
-  var arts = visibleArticles();
+  var all = visibleArticles();
+  var arts = (state.tab === '전체' && all.length > FRONT_LIMIT) ? all.slice(0, FRONT_LIMIT) : all;
   var cc = 0;
   for (var i = 0; i < arts.length; i++) cc += commentsOf(arts[i].id).length;
   if (!arts.length) {
@@ -4003,9 +4008,13 @@ function frontHTML() {
       + bodyHTML
       + '</article>';
   }).join('');
+  var hidden = all.length - arts.length;
+  var moreNote = hidden > 0
+    ? '<p class="more-note">지난 기사 ' + hidden + '편은 상단 카테고리 탭에서 확인할 수 있습니다.</p>'
+    : '';
   return '<div class="wrap">'
     + '<div class="secbar"><span>오늘의 지면</span><span class="r">기사 ' + arts.length + ' · 의견 ' + cc + '</span></div>'
-    + '<div class="list">' + leadHTML + rest + askStrip() + '</div>'
+    + '<div class="list">' + leadHTML + rest + moreNote + askStrip() + '</div>'
     + '</div>';
 }
 
