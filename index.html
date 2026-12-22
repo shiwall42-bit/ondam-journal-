@@ -26,6 +26,15 @@
 <link rel="sitemap" type="application/xml" title="Sitemap" href="https://shiwall42-bit.github.io/ondam-journal-/sitemap.xml">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsMediaOrganization","name":"온담저널","alternateName":"Ondam Journal","url":"https://shiwall42-bit.github.io/ondam-journal-/","description":"온담저널은 고령화 시대 노인요양 산업과 정책, 돌봄·복지 정책의 기준을 세우는 시니어 정책 저널입니다. 장기요양보험·기초연금·치매·복지용구·실버테크·주거 등 최신 정책 기사를 1차 공식 자료로 정리해 전합니다.","slogan":"고령화 시대, 노인요양 산업과 정책의 기준을 세우다","foundingDate":"2026-12-17","inLanguage":"ko-KR"}</script>
 <!-- SEO:HEAD:END -->
+<!-- GA4:START -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8XX2P61GK0"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-8XX2P61GK0');
+</script>
+<!-- GA4:END -->
 <style>
 :root{
   --paper:#ffffff; --paper2:#f8f9fa; --card:#ffffff;
@@ -5158,10 +5167,27 @@ function setTab(tab) {
   render(false);
 }
 function openArticle(id) {
-  if (!findArticle(id)) return;
+  var a = findArticle(id);
+  if (!a) return;
   state.open = id;
   ssSet('open', id);
   render(false);
+  ga4ArticleView(a);
+}
+/* GA4: 메인 화면(SPA)에서 기사를 열 때 기사별 page_view를 보낸다 */
+var GA4_BASE = 'https://shiwall42-bit.github.io/ondam-journal-/';
+function ga4ArticleView(a) {
+  try {
+    if (typeof gtag !== 'function' || !a) return;
+    var id = String(a.id || '');
+    if (!id) return;
+    var path = '/ondam-journal-/articles/' + id + '.html';
+    gtag('event', 'page_view', {
+      page_title: (a.title ? a.title + ' | 온담저널' : '온담저널'),
+      page_location: GA4_BASE + 'articles/' + id + '.html',
+      page_path: path
+    });
+  } catch (e) {}
 }
 function goBack() {
   state.open = null;
@@ -5364,6 +5390,7 @@ document.addEventListener('submit', function (e) {
   var o = ssGet('open');
   if (o && findArticle(o)) { state.open = o; state.tab = '전체'; }
   render(false);
+  if (state.open) ga4ArticleView(findArticle(state.open));
 })();
 </script>
 </body>
