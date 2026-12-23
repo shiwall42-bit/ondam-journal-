@@ -176,9 +176,8 @@ body{
   font-size:9.5px;letter-spacing:.06em;color:var(--soft)}
 .lead-h{
   font-family:Hahmlet,'Nanum Myeongjo',Georgia,serif;font-weight:600;
-  --fit-max:38px;--fit-min:12px;
-  font-size:var(--fit-max);line-height:1.26;letter-spacing:-.025em;
-  margin:0 0 8px;white-space:nowrap;
+  font-size:clamp(23px,6.4vw,38px);line-height:1.26;letter-spacing:-.025em;
+  margin:0 0 8px;text-wrap:balance;
 }
 .lead .deck{font-size:14.8px;line-height:1.72;color:var(--soft);margin:0 0 9px;letter-spacing:-.01em;word-break:keep-all}
 .item .h{
@@ -192,7 +191,7 @@ body{
 .more-note{grid-column:1 / -1;margin:16px 0 0;font-size:12.5px;line-height:1.6;color:var(--soft);letter-spacing:-.01em;word-break:keep-all;text-align:center}
 
 @media (min-width:820px){
-  .lead-h{--fit-max:40px}
+  .lead-h{font-size:40px}
   .list{display:grid;grid-template-columns:1fr 1fr;column-gap:38px}
   .lead{grid-column:1 / -1}
   .item{border-top:1px solid var(--rule);border-bottom:0;padding-top:15px}
@@ -219,9 +218,8 @@ body{
 .back:active{color:var(--terra)}
 .art-h{
   font-family:Hahmlet,'Nanum Myeongjo',Georgia,serif;font-weight:600;
-  --fit-max:42px;--fit-min:12px;
-  font-size:var(--fit-max);line-height:1.24;letter-spacing:-.028em;
-  margin:2px 0 10px;white-space:nowrap;
+  font-size:clamp(26px,7.2vw,42px);line-height:1.24;letter-spacing:-.028em;
+  margin:2px 0 10px;text-wrap:balance;
 }
 .art-deck{font-size:16px;line-height:1.72;color:var(--soft);margin:0 0 16px;letter-spacing:-.012em;word-break:normal;overflow-wrap:break-word;text-align:justify;text-justify:inter-character;text-align-last:left}
 .byline{display:flex;flex-wrap:wrap;gap:7px;align-items:center;
@@ -5431,38 +5429,8 @@ function render(keepScroll) {
       });
     })(fbImgs[fi]);
   }
-  fitTitles();
   if (keepScroll) window.scrollTo(0, y);
   else window.scrollTo(0, 0);
-}
-
-/* 제목 한 줄 맞춤 — 컨테이너 폭에 맞춰 글자 크기를 줄여 한 줄로 유지한다.
-   .lead-h/.art-h 의 --fit-max(최대 크기)·--fit-min(최소 크기)를 읽는다. */
-function fitTitle(el) {
-  if (!el || !el.getBoundingClientRect || typeof getComputedStyle !== 'function' || typeof document.createRange !== 'function') return;
-  var cs = getComputedStyle(el);
-  var max = parseFloat(cs.getPropertyValue('--fit-max')) || 40;
-  var min = parseFloat(cs.getPropertyValue('--fit-min')) || 12;
-  el.style.fontSize = max + 'px';
-  var avail = el.clientWidth;
-  if (!avail || !el.firstChild) return;
-  var r = document.createRange();
-  r.selectNodeContents(el);
-  var w = r.getBoundingClientRect().width;
-  if (!w) return;
-  var size = w > avail ? max * avail / w : max;
-  if (size < min) size = min;
-  size = Math.floor(size * 10) / 10;
-  el.style.fontSize = size + 'px';
-  for (var i = 0; i < 80 && size > 8 && r.getBoundingClientRect().width > avail; i++) {
-    size = Math.floor((size - 0.2) * 10) / 10;
-    el.style.fontSize = size + 'px';
-  }
-}
-function fitTitles() {
-  if (!document.querySelectorAll) return;
-  var els = document.querySelectorAll('.lead-h,.art-h');
-  for (var i = 0; i < els.length; i++) fitTitle(els[i]);
 }
 
 function toast(msg) {
@@ -5698,16 +5666,6 @@ document.addEventListener('submit', function (e) {
   else if (f.getAttribute('data-form') === 'sub') { e.preventDefault(); addSub(f); }
   else if (f.getAttribute('data-form') === 'tip') { e.preventDefault(); addTip(f); }
 });
-
-/* 제목 한 줄 맞춤: 창 폭이 바뀌면 다시 맞춘다 */
-var fitTimer = null;
-if (window.addEventListener) {
-  window.addEventListener('resize', function () {
-    clearTimeout(fitTimer);
-    fitTimer = setTimeout(fitTitles, 80);
-  });
-  if (document.fonts && document.fonts.ready && document.fonts.ready.then) document.fonts.ready.then(fitTitles);
-}
 
 /* 처음 상태 복원 */
 (function init() {
