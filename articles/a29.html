@@ -82,9 +82,7 @@ a{color:var(--terra)}
 .kick .dot{margin:0 7px;color:var(--muted)}
 .art-title{
   font-family:Hahmlet,'Nanum Myeongjo',Georgia,serif;font-weight:700;
-  --fit-max:38px;--fit-min:12px;
-  font-size:var(--fit-max);line-height:1.32;letter-spacing:-.022em;margin:0 0 14px;
-  white-space:nowrap;
+  font-size:clamp(26px,5.4vw,38px);line-height:1.32;letter-spacing:-.022em;margin:0 0 14px;
 }
 .deck{
   font-size:clamp(16.5px,2.4vw,18.5px);line-height:1.7;color:var(--soft);
@@ -218,24 +216,5 @@ a{color:var(--terra)}
   <p>실린 기사는 보건복지부·국토교통부 보도자료와 고시, 국민건강보험공단·국회입법조사처 안내, 법제처 법령정보를 바탕으로 이달 23일 기준으로 정리했습니다. 제도와 금액은 개정될 수 있으므로 실제 신청 전에 국민건강보험공단(1577-1000), LH 콜센터(1600-1004)나 관할 지자체에서 확인하십시오.</p>
   <p class="foot-sm">© 온담저널 · <a href="../">전체 지면 보기</a></p>
 </footer>
-<script>
-(function(){
-  var t=document.querySelector('.art-title');
-  function fit(){
-    if(!t||!t.getBoundingClientRect||typeof getComputedStyle!=='function'||typeof document.createRange!=='function')return;
-    var cs=getComputedStyle(t),max=parseFloat(cs.getPropertyValue('--fit-max'))||38,min=parseFloat(cs.getPropertyValue('--fit-min'))||12;
-    t.style.fontSize=max+'px';
-    var avail=t.clientWidth;if(!avail||!t.firstChild)return;
-    var r=document.createRange();r.selectNodeContents(t);
-    var w=r.getBoundingClientRect().width;if(!w)return;
-    var size=w>avail?max*avail/w:max;if(size<min)size=min;
-    size=Math.floor(size*10)/10;t.style.fontSize=size+'px';
-    for(var i=0;i<80&&size>8&&r.getBoundingClientRect().width>avail;i++){size=Math.floor((size-0.2)*10)/10;t.style.fontSize=size+'px';}
-  }
-  fit();
-  window.addEventListener('resize',function(){clearTimeout(window.__ojFit);window.__ojFit=setTimeout(fit,80);});
-  if(document.fonts&&document.fonts.ready&&document.fonts.ready.then)document.fonts.ready.then(fit);
-})();
-</script>
 </body>
 </html>
