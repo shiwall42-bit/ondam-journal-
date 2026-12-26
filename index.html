@@ -25,6 +25,7 @@
 <link rel="alternate" type="application/rss+xml" title="온담저널 RSS" href="https://ondamjournal.kr/rss.xml">
 <link rel="sitemap" type="application/xml" title="Sitemap" href="https://ondamjournal.kr/sitemap.xml">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsMediaOrganization","name":"온담저널","alternateName":"Ondam Journal","url":"https://ondamjournal.kr/","description":"온담저널은 고령화 시대 노인요양 산업과 정책, 돌봄·복지 정책의 기준을 세우는 시니어 정책 저널입니다. 장기요양보험·기초연금·치매·복지용구·실버테크·주거 등 최신 정책 기사를 1차 공식 자료로 정리해 전합니다.","slogan":"고령화 시대, 노인요양 산업과 정책의 기준을 세우다","foundingDate":"2026-12-17","inLanguage":"ko-KR"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"온담저널","alternateName":"Ondam Journal","url":"https://ondamjournal.kr/","description":"온담저널은 고령화 시대 노인요양 산업과 정책, 돌봄·복지 정책의 기준을 세우는 시니어 정책 저널입니다. 장기요양보험·기초연금·치매·복지용구·실버테크·주거 등 최신 정책 기사를 1차 공식 자료로 정리해 전합니다.","inLanguage":"ko-KR","publisher":{"@type":"NewsMediaOrganization","name":"온담저널","url":"https://ondamjournal.kr/"}}</script>
 <!-- SEO:HEAD:END -->
 <!-- GA4:START -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8XX2P61GK0"></script>
@@ -216,6 +217,12 @@ body{
   font-size:12.5px;padding:14px 0 12px;cursor:pointer;letter-spacing:.01em;
 }
 .back:active{color:var(--terra)}
+/* 2026-12-26 구글 SEO 가이드: 기사 상단 시맨틱 브레드크럼(온담저널 › 카테고리 › 기사 제목) */
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:0 0 12px;font-size:12px;line-height:1.5;color:var(--soft);letter-spacing:.01em}
+.crumb button{appearance:none;background:none;border:0;padding:0;margin:0;font:inherit;color:var(--soft);cursor:pointer;border-bottom:1px solid transparent}
+.crumb button:active{color:var(--terra)}
+.crumb .sep{color:var(--rule2);font-size:10.5px}
+.crumb [aria-current]{color:var(--ink);font-weight:600;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .art-h{
   font-family:Hahmlet,'Nanum Myeongjo',Georgia,serif;font-weight:600;
   font-size:clamp(26px,7.2vw,42px);line-height:1.24;letter-spacing:-.028em;
@@ -5394,6 +5401,16 @@ function relatedHTML(a) {
     + '</section>';
 }
 
+function crumbHTML(a) {
+  var cat = String(a.cat || '');
+  return '<nav class="crumb" aria-label="현재 위치">'
+    + '<button type="button" data-act="back">온담저널</button>'
+    + '<span class="sep" aria-hidden="true">›</span>'
+    + '<button type="button" data-act="tab" data-tab="' + esc(cat) + '">' + esc(cat) + '</button>'
+    + '<span class="sep" aria-hidden="true">›</span>'
+    + '<span aria-current="page">' + esc(a.title) + '</span></nav>';
+}
+
 function articleHTML(a) {
   var v = rd('vote_' + a.id, null);
   var cc = commentsOf(a.id).length;
@@ -5401,6 +5418,7 @@ function articleHTML(a) {
   var badge = a.custom ? '<span class="badge">경진님 기고</span>' : '';
   return '<div class="wrap"><div class="reader">'
     + '<button type="button" class="back" data-act="back">← 지면으로</button>'
+    + crumbHTML(a)
     + '<p class="kick"><span class="cat">' + esc(a.cat) + '</span><span class="dot">·</span><span class="dt">' + esc(a.date) + '</span>' + badge + '</p>'
     + '<h2 class="art-h">' + esc(a.title) + '</h2>'
     + '<p class="art-deck">' + rich(a.deck) + '</p>'
@@ -6124,10 +6142,20 @@ document.addEventListener('submit', function (e) {
 
 /* 처음 상태 복원 */
 (function init() {
-  var t = ssGet('tab');
-  if (t && TABS.some(function (x) { return x.key === t; })) state.tab = t;
-  var o = ssGet('open');
-  if (o && findArticle(o)) { state.open = o; state.tab = '전체'; }
+  /* 2026-12-26 SEO: 기사 브레드크럼의 카테고리 링크(?cat=카테고리)로 들어오면 해당 카테고리 탭을 연다 */
+  var catQ = '';
+  try {
+    var qm = String((location && location.search) || '').match(/[?&]cat=([^&]*)/);
+    if (qm) catQ = decodeURIComponent(qm[1].replace(/\+/g, ' '));
+  } catch (e) { catQ = ''; }
+  if (catQ && TABS.some(function (x) { return x.key === catQ; })) {
+    state.tab = catQ; ssSet('tab', catQ); state.open = null; ssSet('open', '');
+  } else {
+    var t = ssGet('tab');
+    if (t && TABS.some(function (x) { return x.key === t; })) state.tab = t;
+    var o = ssGet('open');
+    if (o && findArticle(o)) { state.open = o; state.tab = '전체'; }
+  }
   render(false);
   if (state.open) ga4ArticleView(findArticle(state.open));
 })();
