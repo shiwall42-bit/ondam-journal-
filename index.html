@@ -6198,7 +6198,7 @@ function ga4ArticleView(a) {
     if (typeof gtag !== 'function' || !a) return;
     var id = String(a.id || '');
     if (!id) return;
-    var path = '/ondam-journal-/articles/' + id + '.html';
+    var path = '/articles/' + id + '.html';
     gtag('event', 'page_view', {
       page_title: (a.title ? a.title + ' | 온담저널' : '온담저널'),
       page_location: GA4_BASE + 'articles/' + id + '.html',
