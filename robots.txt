@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://ondamjournal.kr/sitemap.xml
+Sitemap: https://ondamjournal.kr/news-sitemap.xml
