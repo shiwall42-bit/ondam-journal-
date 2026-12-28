@@ -5555,29 +5555,17 @@ var state = { tab: '전체', open: null };
 
 /* ‘＋ 직접 올리기’(경진님 직접 기고) 노출 범위.
    이 페이지는 GitHub Pages에 그대로 공개되는 정적 사이트라 서버 쪽 인증이 없다.
-   그래서 ‘＋ 직접 올리기’는 피클 앱 미니앱 화면에서만 허용하고, 공개 웹
-   (ondamjournal.kr·*.github.io·그 밖의 공개 http/https 도메인과 피클 뷰어의 view-only 링크 같은
-   외부 웹 화면)에서는 탭 버튼과 작성 폼 자체를 그리지 않으며 saveArticle()도 막는다.
-   피클 앱 미니앱 WebView는 http/https가 아닌 스킴(file:·about:·data:·blob:·pickle: 등)이나
-   localhost·127.0.0.1 같은 로컬/내부 호스트로 열리므로 그때만 true가 된다.
-   (tipWebEnv()가 피클 미니앱 화면에서 false가 되는 것과 같은 기준을 쓴다.)
+   그래서 ‘＋ 직접 올리기’는 공개 웹 주소
+   (ondamjournal.kr·www.ondamjournal.kr·*.ondamjournal.kr·*.github.io)에서만 숨기고,
+   그 밖의 화면(피클 앱 미니앱 WebView — https 기반 내부/샌드박스 호스트로 열리는 경우 포함)에서는
+   탭 버튼과 작성 폼을 그대로 보여 주며 saveArticle()도 허용한다.
    ※ 클라이언트 JS 숨김이므로 완전한 보안 장치는 아니며, 공개 웹 독자에게 탭·작성 폼이 노출되지 않게 하는 목적이다. */
 function canWriteArticle() {
   if (typeof location === 'undefined' || !location) return false;
-  var proto = String(location.protocol || '').toLowerCase();
   var host = String(location.hostname || '').toLowerCase();
   var href = String(location.href || '').toLowerCase();
-  /* 공개 웹 도메인은 스킴과 무관하게 무조건 막는다 */
   if (/(^|\.)ondamjournal\.kr$/.test(host) || /\.github\.io$/.test(host)) return false;
   if (/ondamjournal\.kr|\.github\.io/.test(href)) return false;
-  if (proto === 'http:' || proto === 'https:') {
-    /* 로컬·사설·내부 호스트만 허용하고, 그 밖의 공개 http/https 도메인은 모두 막는다 */
-    if (host === 'localhost' || host === '127.0.0.1' || host === '::1' || host === '[::1]') return true;
-    if (/^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(host)) return true;
-    if (/\.(localhost|local|internal)$/.test(host)) return true;
-    return false;
-  }
-  /* http/https가 아닌 스킴(file:·about:·data:·blob:·pickle: 등)은 피클 앱 미니앱 WebView로 본다 */
   return true;
 }
 
