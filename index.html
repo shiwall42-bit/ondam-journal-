@@ -5553,6 +5553,34 @@ var TABS = [
 ];
 var state = { tab: '전체', open: null };
 
+/* ‘＋ 직접 올리기’(경진님 직접 기고) 노출 범위.
+   이 페이지는 GitHub Pages에 그대로 공개되는 정적 사이트라 서버 쪽 인증이 없다.
+   그래서 ‘＋ 직접 올리기’는 피클 앱 미니앱 화면에서만 허용하고, 공개 웹
+   (ondamjournal.kr·*.github.io·그 밖의 공개 http/https 도메인과 피클 뷰어의 view-only 링크 같은
+   외부 웹 화면)에서는 탭 버튼과 작성 폼 자체를 그리지 않으며 saveArticle()도 막는다.
+   피클 앱 미니앱 WebView는 http/https가 아닌 스킴(file:·about:·data:·blob:·pickle: 등)이나
+   localhost·127.0.0.1 같은 로컬/내부 호스트로 열리므로 그때만 true가 된다.
+   (tipWebEnv()가 피클 미니앱 화면에서 false가 되는 것과 같은 기준을 쓴다.)
+   ※ 클라이언트 JS 숨김이므로 완전한 보안 장치는 아니며, 공개 웹 독자에게 탭·작성 폼이 노출되지 않게 하는 목적이다. */
+function canWriteArticle() {
+  if (typeof location === 'undefined' || !location) return false;
+  var proto = String(location.protocol || '').toLowerCase();
+  var host = String(location.hostname || '').toLowerCase();
+  var href = String(location.href || '').toLowerCase();
+  /* 공개 웹 도메인은 스킴과 무관하게 무조건 막는다 */
+  if (/(^|\.)ondamjournal\.kr$/.test(host) || /\.github\.io$/.test(host)) return false;
+  if (/ondamjournal\.kr|\.github\.io/.test(href)) return false;
+  if (proto === 'http:' || proto === 'https:') {
+    /* 로컬·사설·내부 호스트만 허용하고, 그 밖의 공개 http/https 도메인은 모두 막는다 */
+    if (host === 'localhost' || host === '127.0.0.1' || host === '::1' || host === '[::1]') return true;
+    if (/^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(host)) return true;
+    if (/\.(localhost|local|internal)$/.test(host)) return true;
+    return false;
+  }
+  /* http/https가 아닌 스킴(file:·about:·data:·blob:·pickle: 등)은 피클 앱 미니앱 WebView로 본다 */
+  return true;
+}
+
 /* ─────────── 기사 모음 ─────────── */
 function customArticles() {
   var ids = rd('article_index', []);
@@ -5778,7 +5806,7 @@ function frontHTML() {
   for (var i = 0; i < arts.length; i++) cc += commentsOf(arts[i].id).length;
   if (!arts.length) {
     return '<div class="wrap"><div class="secbar"><span>오늘의 지면</span><span class="r">0면</span></div>'
-      + '<p class="empty">이 면에는 아직 기사가 없습니다. ‘＋ 직접 올리기’에서 첫 기사를 올려 보세요.</p>'
+      + '<p class="empty">이 면에는 아직 기사가 없습니다.' + (canWriteArticle() ? ' ‘＋ 직접 올리기’에서 첫 기사를 올려 보세요.' : '') + '</p>'
       + askStrip() + '</div>';
   }
   var lead = arts[0];
@@ -5847,6 +5875,7 @@ function opinionHTML() {
 }
 
 function writeHTML() {
+  if (!canWriteArticle()) return '';
   var cats = ['정책·제도', '돌봄·복지용구', '요양산업·현장', '치매·건강', '연금·노후생활', '실버테크·주거'];
   var opts = cats.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + '</option>'; }).join('');
   return '<div class="wrap narrow">'
@@ -6181,7 +6210,10 @@ function addTip(form) {
 function renderTabs() {
   var box = document.getElementById('tabs');
   var n = commentCount();
-  box.innerHTML = TABS.map(function (t) {
+  box.innerHTML = TABS.filter(function (t) {
+    /* 공개 웹에서는 ‘＋ 직접 올리기’ 탭을 아예 출력하지 않는다 */
+    return !(t.key === '＋ 직접 올리기' && !canWriteArticle());
+  }).map(function (t) {
     var sel = (state.tab === t.key) ? 'true' : 'false';
     var badge = (t.key === '여론·투표' && n) ? '<span class="tb-n">' + n + '</span>' : '';
     return '<button type="button" class="tab" role="tab" aria-selected="' + sel + '" data-act="tab" data-tab="' + esc(t.key) + '">'
@@ -6195,6 +6227,8 @@ function renderTabs() {
 
 function render(keepScroll) {
   var y = window.scrollY || window.pageYOffset || 0;
+  /* 공개 웹에서는 state.tab이 ‘＋ 직접 올리기’여도 ‘전체’로 폴백한다 */
+  if (state.tab === '＋ 직접 올리기' && !canWriteArticle()) state.tab = '전체';
   renderTabs();
   var view = document.getElementById('view');
   var html;
@@ -6242,6 +6276,8 @@ function toast(msg) {
 
 /* ─────────── 동작 ─────────── */
 function setTab(tab) {
+  /* 공개 웹에서 ‘＋ 직접 올리기’로의 직접 전환 시도는 무시한다 */
+  if (tab === '＋ 직접 올리기' && !canWriteArticle()) return;
   state.tab = tab;
   state.open = null;
   ssSet('tab', tab);
@@ -6315,6 +6351,7 @@ function addComment(form) {
   toast('의견을 남겼습니다');
 }
 function saveArticle(form) {
+  if (!canWriteArticle()) return;
   var titleEl = form.querySelector('[name="title"]');
   var catEl = form.querySelector('[name="cat"]');
   var sumEl = form.querySelector('[name="summary"]');
@@ -6473,10 +6510,12 @@ document.addEventListener('submit', function (e) {
     var qm = String((location && location.search) || '').match(/[?&]cat=([^&]*)/);
     if (qm) catQ = decodeURIComponent(qm[1].replace(/\+/g, ' '));
   } catch (e) { catQ = ''; }
+  if (catQ === '＋ 직접 올리기' && !canWriteArticle()) catQ = '';
   if (catQ && TABS.some(function (x) { return x.key === catQ; })) {
     state.tab = catQ; ssSet('tab', catQ); state.open = null; ssSet('open', '');
   } else {
     var t = ssGet('tab');
+    if (t === '＋ 직접 올리기' && !canWriteArticle()) t = '';
     if (t && TABS.some(function (x) { return x.key === t; })) state.tab = t;
     var o = ssGet('open');
     if (o && findArticle(o)) { state.open = o; state.tab = '전체'; }
