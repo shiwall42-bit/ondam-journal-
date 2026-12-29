@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://ondamjournal.kr/articles/a56.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>온담저널</news:name>
+        <news:language>ko</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-30T07:05:00+09:00</news:publication_date>
+      <news:title>[기획③] 대기업 들어오면 돌봄 좋아질까…남은 숙제 3가지</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://ondamjournal.kr/articles/a55.html</loc>
     <news:news>
       <news:publication>
@@ -42,17 +53,6 @@
       </news:publication>
       <news:publication_date>2026-12-28T15:05:00+09:00</news:publication_date>
       <news:title>요양원 억제대 63%…포괄 동의서가 면죄부 됐다</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://ondamjournal.kr/articles/a51.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>온담저널</news:name>
-        <news:language>ko</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-28T07:05:00+09:00</news:publication_date>
-      <news:title>실버타운 120호실 경매…보증금 보호는 반쪽</news:title>
     </news:news>
   </url>
 </urlset>
