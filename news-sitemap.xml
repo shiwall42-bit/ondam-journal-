@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://ondamjournal.kr/articles/a54.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>온담저널</news:name>
+        <news:language>ko</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-29T09:25:00+09:00</news:publication_date>
+      <news:title>[기획①] 분유·렌털·호텔까지…국내 기업들 왜 요양에 몰리나</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://ondamjournal.kr/articles/a53.html</loc>
     <news:news>
       <news:publication>
@@ -42,17 +53,6 @@
       </news:publication>
       <news:publication_date>2026-12-27T15:05:00+09:00</news:publication_date>
       <news:title>국민연금 부었더니…기초연금 깎인 84만명</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://ondamjournal.kr/articles/a49.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>온담저널</news:name>
-        <news:language>ko</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-27T08:12:00+09:00</news:publication_date>
-      <news:title>병원동행 시범사업…인구감소지역 10곳 중 8곳 빈칸</news:title>
     </news:news>
   </url>
 </urlset>
