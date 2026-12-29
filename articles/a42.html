@@ -46,7 +46,7 @@ gtag('config', 'G-8XX2P61GK0');
   --ink:#111827; --soft:#4b5563; --muted:#6b7280;
   --rule:#e5eef7; --rule2:#cbdcf0;
   --navy:#1d4ed8; --terra:#0369a1; --sky:#0284c7; --terra-soft:#e0f2fe; --ring:rgba(2,132,199,.18);
-  --mast-bg:#132238; --mast-gold:#C9A86A; --mast-inner:#5A6C86; --mast-cream:#F7F1E3;
+  --mast-bg:linear-gradient(180deg,#ffffff 0%,#f0f7ff 100%); --mast-border:#0284c7; --mast-inner:#93c5fd; --mast-title:#0f172a; --mast-link:#0369a1;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;background:var(--paper)}
@@ -57,20 +57,20 @@ body{
   word-break:keep-all;overflow-wrap:break-word;
 }
 a{color:var(--terra)}
-.site-head{background:var(--mast-bg);border-bottom:2px solid var(--mast-gold);color:var(--mast-cream)}
+.site-head{background:var(--mast-bg);border-bottom:2px solid var(--mast-border);color:var(--mast-title)}
 .site-head-in{
   max-width:820px;margin:0 auto;padding:10px clamp(14px,4vw,24px);
   display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
 }
 .brand{
   font-family:Hahmlet,'Nanum Myeongjo',Georgia,serif;font-weight:800;font-size:22px;
-  letter-spacing:.04em;color:var(--mast-cream);text-decoration:none;
+  letter-spacing:.04em;color:var(--mast-title);text-decoration:none;
 }
 .home-link{
-  font-size:13.5px;color:var(--mast-cream);text-decoration:none;
+  font-size:13.5px;color:var(--mast-link);text-decoration:none;
   border:1px solid var(--mast-inner);border-radius:2px;padding:5px 10px;line-height:1.4;
 }
-.home-link:hover{background:rgba(201,168,106,.16)}
+.home-link:hover{background:rgba(2,132,199,.08)}
 .page{max-width:820px;margin:0 auto;padding:clamp(18px,4.5vw,34px) clamp(14px,4.2vw,24px) 8px}
 .kick{margin:0 0 10px;font-size:13px;color:var(--soft);letter-spacing:.01em}
 .kick .cat{color:var(--terra);font-weight:700}
