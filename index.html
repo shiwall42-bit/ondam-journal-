@@ -46,7 +46,8 @@ gtag('config', 'G-8XX2P61GK0');
   --rule:#e5eef7; --rule2:#cbdcf0;
   --navy:#1d4ed8; --terra:#0369a1; --sky:#0284c7; --terra-soft:#e0f2fe;
   --grain:transparent; --ring:rgba(2,132,199,.18);
-  --mast-ink:#0f172a; --mast-accent:#0284c7; --mast-sub:#64748b; --mast-rule:#e5eef7;
+  --mast-bg:#132238; --mast-gold:#C9A86A; --mast-inner:#5A6C86;
+  --mast-cream:#F7F1E3; --mast-slogan:#D6DCE5;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;background:var(--paper)}
@@ -62,39 +63,69 @@ body{
 .wrap{padding:0 clamp(14px,4.2vw,26px)}
 .wrap.narrow{max-width:680px;margin:0 auto}
 
-/* ── 마스트헤드 (2026-12-29 B안 · 화이트 오픈형 심볼 워드마크) ── */
+/* ── 마스트헤드 (클래식 정론지형 · 딥 네이비 & 골드) ── */
 .mast{
-  background:var(--paper);
-  border-bottom:1px solid var(--mast-rule);
-  padding-top:env(safe-area-inset-top);
+  padding:calc(7px + env(safe-area-inset-top)) clamp(14px,4.2vw,26px) 0;
 }
-.mast-brand{
-  display:flex;align-items:center;justify-content:center;
-  gap:clamp(9px,2.8vw,14px);
-  margin:0;
-  padding:clamp(11px,3.4vw,17px) clamp(16px,5vw,26px) clamp(12px,3.6vw,18px);
-  font-family:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
-  font-weight:400;color:var(--mast-ink);text-align:left;
+.mast-frame{
+  background:var(--mast-bg);
+  border:2px solid var(--mast-gold);
+  border-radius:2px;
+  padding:4px 5px;
+  box-shadow:0 6px 18px rgba(19,34,56,.16);
 }
-.mast-sym{
-  flex:0 0 auto;display:block;
-  width:clamp(46px,13vw,64px);height:auto;
+.mast-inner{
+  border:1px solid var(--mast-inner);
+  padding:clamp(9px,2.6vw,17px) clamp(10px,4vw,28px) clamp(9px,2.8vw,17px);
+  text-align:center;
 }
-.mast-sym path{fill:var(--mast-accent)}
-.mast-word{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.mast-kicker{
+  margin:0 0 clamp(4px,1.2vw,7px);
+  font-family:'Barlow Condensed',Pretendard,sans-serif;
+  font-weight:500;
+  font-size:clamp(9.5px,2.6vw,12.5px);
+  line-height:1.35;
+  letter-spacing:.15em;
+  color:var(--mast-gold);
+  text-transform:uppercase;
+  white-space:nowrap;
+  overflow:hidden;
+}
 .mast-logo{
-  display:block;
-  font-family:inherit;font-weight:800;
-  font-size:clamp(29px,8.1vw,40px);line-height:1.05;letter-spacing:-.03em;
-  color:var(--mast-ink);white-space:nowrap;
+  margin:0;
+  font-family:Hahmlet,'Nanum Myeongjo',Georgia,serif;
+  font-weight:800;
+  font-size:clamp(40px,12.8vw,70px);
+  line-height:1.04;
+  letter-spacing:.04em;
+  text-indent:.04em;
+  color:var(--mast-cream);
+  white-space:nowrap;
 }
-.mast-logo .ondam{color:var(--mast-ink)}
-.mast-logo .journal{color:var(--mast-accent)}
-.mast-sub{
-  display:block;margin-top:clamp(3px,1vw,5px);
-  font-family:inherit;font-weight:500;
-  font-size:clamp(9.5px,2.55vw,12.5px);line-height:1.2;letter-spacing:.18em;
-  color:var(--mast-sub);white-space:nowrap;
+.mast-orn{
+  display:flex;align-items:center;justify-content:center;
+  gap:clamp(6px,2vw,12px);
+  width:100%;max-width:640px;
+  margin:clamp(4px,1.2vw,7px) auto clamp(4px,1.2vw,7px);
+}
+.mast-orn .ln{
+  flex:1 1 auto;min-width:18px;height:1px;
+  background:var(--mast-gold);
+}
+.mast-orn svg{
+  flex:0 0 auto;display:block;
+  width:clamp(8px,2.7vw,12px);height:auto;
+  fill:var(--mast-gold);
+}
+.mast-slogan{
+  margin:0;
+  font-family:Hahmlet,'Nanum Myeongjo',Georgia,serif;
+  font-weight:500;
+  font-size:clamp(11.8px,3.15vw,15px);
+  line-height:1.45;
+  letter-spacing:.01em;
+  color:var(--mast-slogan);
+  word-break:keep-all;
 }
 
 /* ── 탭 ─────────────────────────────────── */
@@ -375,7 +406,7 @@ fieldset.fl legend{padding:0;margin-bottom:6px}
 /* ── 제목 줄바꿈: 한국어 어절 단위로 끊기 ── */
 h1,h2,h3,h4,
 .lead-h,.item .h,.art-h,.body h3,.ask-t,.cmt-h h4,.wr-h,
-.sub-done-t,.sub-card-t,.pc-t,.poll-q{
+.sub-done-t,.sub-card-t,.pc-t,.poll-q,.mast-slogan{
   word-break:keep-all;
   overflow-wrap:break-word;
 }
@@ -385,13 +416,18 @@ h1,h2,h3,h4,
 <body>
 <div class="page">
   <header class="mast">
-    <h1 class="mast-brand">
-      <svg class="mast-sym" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><path d="M155.05 122.83A72.77 72.77 0 1 0 44.95 122.83A62.25 62.25 0 1 1 155.05 122.83Z"/><path d="M175.43 34.36A100 100 0 1 1 24.57 34.36A86.1 86.1 0 1 0 175.43 34.36Z"/></svg>
-      <span class="mast-word">
-        <span class="mast-logo"><span class="ondam">온담</span><span class="journal">저널</span></span>
-        <span class="mast-sub">ONDAM JOURNAL</span>
-      </span>
-    </h1>
+    <div class="mast-frame">
+      <div class="mast-inner">
+        <p class="mast-kicker">SENIOR POLICY &amp; CARE JOURNAL · EST. 2026</p>
+        <h1 class="mast-logo">온담저널</h1>
+        <div class="mast-orn" aria-hidden="true">
+          <span class="ln"></span>
+          <svg viewBox="0 0 24 24" width="14" height="14" focusable="false"><path d="M12 1 23 12 12 23 1 12Z"/></svg>
+          <span class="ln"></span>
+        </div>
+        <p class="mast-slogan">고령화 시대, 노인요양 산업과 정책의 기준을 세우다</p>
+      </div>
+    </div>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="지면 구분">
