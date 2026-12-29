@@ -46,8 +46,10 @@ gtag('config', 'G-8XX2P61GK0');
   --rule:#e5eef7; --rule2:#cbdcf0;
   --navy:#1d4ed8; --terra:#0369a1; --sky:#0284c7; --terra-soft:#e0f2fe;
   --grain:transparent; --ring:rgba(2,132,199,.18);
-  --mast-bg:#132238; --mast-gold:#C9A86A; --mast-inner:#5A6C86;
-  --mast-cream:#F7F1E3; --mast-slogan:#D6DCE5;
+  --mast-bg:linear-gradient(180deg,#ffffff 0%,#f0f7ff 100%);
+  --mast-border:#93c5fd; --mast-inner:#bae6fd;
+  --mast-title:#0f172a; --mast-kicker:#0369a1;
+  --mast-orn:#38bdf8; --mast-orn-strong:#0284c7; --mast-slogan:#334155;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;background:var(--paper)}
@@ -63,16 +65,16 @@ body{
 .wrap{padding:0 clamp(14px,4.2vw,26px)}
 .wrap.narrow{max-width:680px;margin:0 auto}
 
-/* ── 마스트헤드 (클래식 정론지형 · 딥 네이비 & 골드) ── */
+/* ── 마스트헤드 (클래식 정론지형 · 화이트 & 스카이 블루) ── */
 .mast{
   padding:calc(7px + env(safe-area-inset-top)) clamp(14px,4.2vw,26px) 0;
 }
 .mast-frame{
   background:var(--mast-bg);
-  border:2px solid var(--mast-gold);
+  border:2px solid var(--mast-border);
   border-radius:2px;
   padding:4px 5px;
-  box-shadow:0 6px 18px rgba(19,34,56,.16);
+  box-shadow:0 4px 16px rgba(14,116,144,.10);
 }
 .mast-inner{
   border:1px solid var(--mast-inner);
@@ -86,7 +88,7 @@ body{
   font-size:clamp(9.5px,2.6vw,12.5px);
   line-height:1.35;
   letter-spacing:.15em;
-  color:var(--mast-gold);
+  color:var(--mast-kicker);
   text-transform:uppercase;
   white-space:nowrap;
   overflow:hidden;
@@ -99,7 +101,7 @@ body{
   line-height:1.04;
   letter-spacing:.04em;
   text-indent:.04em;
-  color:var(--mast-cream);
+  color:var(--mast-title);
   white-space:nowrap;
 }
 .mast-orn{
@@ -110,12 +112,12 @@ body{
 }
 .mast-orn .ln{
   flex:1 1 auto;min-width:18px;height:1px;
-  background:var(--mast-gold);
+  background:var(--mast-orn);
 }
 .mast-orn svg{
   flex:0 0 auto;display:block;
   width:clamp(8px,2.7vw,12px);height:auto;
-  fill:var(--mast-gold);
+  fill:var(--mast-orn-strong);
 }
 .mast-slogan{
   margin:0;
