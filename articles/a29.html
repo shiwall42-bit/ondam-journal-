@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
 <title>퇴직연금 501조인데…수급 계좌 83.5% 일시금 | 온담저널</title>
 <meta name="description" content="지난해 퇴직연금 적립금은 501조원으로 불었다. 그러나 퇴직급여를 받은 계좌 10곳 중 8곳(83.5%)이 일시금을 택했고, 연금 계좌도 82%가 10년 이하로 받았다. 55세 전 IRP 해지 15조원, 중도인출 3조 1000억원. 이달 16일 발의된 전부개정안은 사외적립…">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -38,21 +39,14 @@ gtag('config', 'G-8XX2P61GK0');
 </script>
 <!-- GA4:END -->
 <style>
+/* 2026-12-29 화이트·스카이 블루 밝은 테마 (항상 밝게: color-scheme light 고정, 다크모드 덮어쓰기 없음) */
 :root{
-  --paper:#ffffff; --paper2:#f8f9fa;
-  --ink:#1a2231; --soft:#55606f; --muted:#6b7280;
-  --rule:#e5e7eb; --rule2:#d1d5db;
-  --navy:#16263f; --terra:#a8482a; --terra-soft:#eed7c9;
+  color-scheme:light;
+  --paper:#ffffff; --paper2:#f4f8fc;
+  --ink:#111827; --soft:#4b5563; --muted:#6b7280;
+  --rule:#e5eef7; --rule2:#cbdcf0;
+  --navy:#1d4ed8; --terra:#0369a1; --sky:#0284c7; --terra-soft:#e0f2fe; --ring:rgba(2,132,199,.18);
   --mast-bg:#132238; --mast-gold:#C9A86A; --mast-inner:#5A6C86; --mast-cream:#F7F1E3;
-}
-@media (prefers-color-scheme:dark){
-  :root{
-    --paper:#11141a; --paper2:#181d24;
-    --ink:#ece6d8; --soft:#b0a898; --muted:#8a8275;
-    --rule:#2c333d; --rule2:#414a56;
-    --navy:#a9c3e6; --terra:#e08b64; --terra-soft:#3a2721;
-    --mast-bg:#132238; --mast-gold:#C9A86A; --mast-inner:#5A6C86; --mast-cream:#F7F1E3;
-  }
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;background:var(--paper)}
@@ -123,7 +117,7 @@ a{color:var(--terra)}
 .tbl{width:100%;border-collapse:collapse;font-size:14.2px;line-height:1.55;min-width:420px}
 .tbl th,.tbl td{padding:9px 11px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
 .tbl th{
-  background:var(--mast-bg);color:var(--mast-cream);font-weight:600;
+  background:var(--paper2);color:var(--ink);font-weight:600;
   font-size:13px;letter-spacing:.01em;white-space:nowrap;
 }
 .tbl tr:last-child td{border-bottom:0}
@@ -131,7 +125,7 @@ a{color:var(--terra)}
 .note{font-size:12.6px;line-height:1.65;color:var(--muted);margin:0 0 1.4em}
 .call{
   margin:0 0 1.4em;padding:14px 16px;background:var(--paper2);
-  border-left:3px solid var(--terra);border-radius:0 3px 3px 0;
+  border-left:3px solid var(--sky);border-radius:0 4px 4px 0;
 }
 .call .lb{
   display:block;font-size:11.5px;font-weight:700;letter-spacing:.08em;
@@ -148,7 +142,7 @@ a{color:var(--terra)}
 }
 .sources ul{margin:0;padding-left:1.2em;font-size:12.8px;line-height:1.65;color:var(--soft)}
 .sources li{margin:0 0 6px;word-break:break-word;overflow-wrap:anywhere}
-.sources li a{color:var(--terra);font-weight:600;text-decoration:none;border-bottom:1px solid var(--terra-soft)}
+.sources li a{color:var(--terra);font-weight:600;text-decoration:none;border-bottom:1px solid var(--ring)}
 .sources li a:hover{text-decoration:underline}
 .bottom-nav{margin:28px 0 10px;text-align:center}
 .bottom-nav a{
