@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
 <title>온담저널</title>
 <!-- SEO:HEAD:START -->
 <meta name="description" content="온담저널은 고령화 시대 노인요양 산업과 정책, 돌봄·복지 정책의 기준을 세우는 시니어 정책 저널입니다. 장기요양보험·기초연금·치매·복지용구·실버테크·주거 등 최신 정책 기사를 1차 공식 자료로 정리해 전합니다.">
@@ -37,25 +38,16 @@ gtag('config', 'G-8XX2P61GK0');
 </script>
 <!-- GA4:END -->
 <style>
+/* 2026-12-29 화이트·스카이 블루 밝은 테마 (항상 밝게: color-scheme light 고정, 다크모드 덮어쓰기 없음) */
 :root{
-  --paper:#ffffff; --paper2:#f8f9fa; --card:#ffffff;
-  --ink:#1a2231; --soft:#55606f; --muted:#6b7280;
-  --rule:#e5e7eb; --rule2:#d1d5db;
-  --navy:#16263f; --terra:#a8482a; --terra-soft:#eed7c9;
-  --grain:transparent; --ring:rgba(168,72,42,.18);
-  --mast-bg:#132238; --mast-gold:#C9A86A; --mast-inner:#5A6C86;
-  --mast-cream:#F7F1E3; --mast-slogan:#D6DCE5;
-}
-@media (prefers-color-scheme:dark){
-  :root{
-    --paper:#11141a; --paper2:#181d24; --card:#161b22;
-    --ink:#ece6d8; --soft:#b0a898; --muted:#8a8275;
-    --rule:#2c333d; --rule2:#414a56;
-    --navy:#a9c3e6; --terra:#e08b64; --terra-soft:#3a2721;
-    --grain:rgba(255,255,255,.014); --ring:rgba(224,139,100,.22);
-    --mast-bg:#132238; --mast-gold:#C9A86A; --mast-inner:#5A6C86;
-    --mast-cream:#F7F1E3; --mast-slogan:#D6DCE5;
-  }
+  color-scheme:light;
+  --paper:#ffffff; --paper2:#f4f8fc; --card:#ffffff;
+  --ink:#111827; --soft:#4b5563; --muted:#6b7280;
+  --rule:#e5eef7; --rule2:#cbdcf0;
+  --navy:#1d4ed8; --terra:#0369a1; --sky:#0284c7; --terra-soft:#e0f2fe;
+  --grain:transparent; --ring:rgba(2,132,199,.18);
+  --mast-bg:linear-gradient(180deg,#f5faff 0%,#ffffff 82%); --mast-gold:#38bdf8; --mast-inner:#dbeafe;
+  --mast-cream:#0f172a; --mast-kicker:#0369a1; --mast-slogan:#475569;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;background:var(--paper)}
@@ -71,16 +63,16 @@ body{
 .wrap{padding:0 clamp(14px,4.2vw,26px)}
 .wrap.narrow{max-width:680px;margin:0 auto}
 
-/* ── 마스트헤드 (클래식 정론지형 · 딥 네이비 & 골드) ── */
+/* ── 마스트헤드 (클래식 정론지형 · 화이트 & 스카이 블루) ── */
 .mast{
   padding:calc(7px + env(safe-area-inset-top)) clamp(14px,4.2vw,26px) 0;
 }
 .mast-frame{
   background:var(--mast-bg);
   border:2px solid var(--mast-gold);
-  border-radius:2px;
+  border-radius:4px;
   padding:4px 5px;
-  box-shadow:0 6px 18px rgba(19,34,56,.16);
+  box-shadow:0 4px 16px rgba(14,116,144,.08);
 }
 .mast-inner{
   border:1px solid var(--mast-inner);
@@ -94,7 +86,7 @@ body{
   font-size:clamp(9.5px,2.6vw,12.5px);
   line-height:1.35;
   letter-spacing:.15em;
-  color:var(--mast-gold);
+  color:var(--mast-kicker);
   text-transform:uppercase;
   white-space:nowrap;
   overflow:hidden;
@@ -149,7 +141,7 @@ body{
   padding:12px 10px 9px;font:inherit;font-size:13.5px;letter-spacing:-.01em;
   color:var(--soft);white-space:nowrap;
 }
-.tab[aria-selected="true"]{color:var(--ink);font-weight:600;border-bottom-color:var(--terra)}
+.tab[aria-selected="true"]{color:var(--ink);font-weight:600;border-bottom-color:var(--sky)}
 .tab .tb-n{
   display:inline-block;margin-left:4px;padding:0 4px;border-radius:2px;
   background:var(--terra-soft);color:var(--terra);font-size:10px;font-weight:700;vertical-align:1px;
@@ -201,13 +193,14 @@ body{
 .empty{padding:26px 0;color:var(--soft);font-size:14px}
 
 /* ── 온담에게 맡기기 ─────────────────────── */
-.ask{margin:26px 0 8px;padding:16px 16px 15px;border:1px solid var(--rule2);background:var(--card);border-radius:4px}
+.ask{margin:26px 0 8px;padding:16px 16px 15px;border:1px solid var(--rule2);background:var(--paper2);border-radius:6px}
 .ask-t{font-family:Hahmlet,'Nanum Myeongjo',serif;font-size:15.5px;margin:0 0 4px;font-weight:600}
 .ask-d{font-size:13px;line-height:1.68;color:var(--soft);margin:0 0 12px;word-break:keep-all}
 .ask-btn{
   display:inline-block;text-decoration:none;
   border:1px solid var(--navy);background:var(--navy);color:var(--paper);
-  font-size:13.5px;font-weight:600;padding:10px 14px;border-radius:3px;letter-spacing:-.01em;
+  font-size:13.5px;font-weight:600;padding:10px 14px;border-radius:4px;letter-spacing:-.01em;
+  box-shadow:0 2px 10px rgba(29,78,216,.22);
 }
 
 /* ── 기사 읽기 ───────────────────────────── */
@@ -238,7 +231,7 @@ body{
 .body h3{
   font-family:Hahmlet,'Nanum Myeongjo',Georgia,serif;font-weight:600;
   font-size:18.5px;line-height:1.45;letter-spacing:-.018em;
-  margin:30px 0 10px;padding-left:10px;border-left:3px solid var(--terra);
+  margin:30px 0 10px;padding-left:10px;border-left:3px solid var(--sky);
 }
 .body ul{margin:0 0 18px;padding:0;list-style:none}
 .body li{position:relative;padding-left:14px;margin:0 0 8px;font-size:15.4px;line-height:1.78;word-break:normal;overflow-wrap:break-word;text-align:justify;text-justify:inter-character;text-align-last:left}
@@ -252,8 +245,8 @@ body{
 .tbl th:first-child,.tbl td:first-child{text-align:left}
 .tbl td{padding:8px 7px;border-bottom:1px solid var(--rule);text-align:right;color:var(--ink)}
 .tbl td:first-child{color:var(--ink)}
-.tbl tbody tr:nth-child(even) td{background:rgba(15,23,42,.025)}
-.call{border-left:3px solid var(--terra);background:var(--paper2);padding:13px 15px;margin:26px 0;border-radius:0 3px 3px 0}
+.tbl tbody tr:nth-child(even) td{background:rgba(2,132,199,.035)}
+.call{border-left:3px solid var(--sky);background:var(--paper2);padding:13px 15px;margin:26px 0;border-radius:0 4px 4px 0}
 .call .lb{display:block;font-size:10px;letter-spacing:.16em;color:var(--terra);font-weight:700;margin-bottom:5px;text-transform:uppercase}
 .call p{margin:0;font-size:14.4px;line-height:1.74;color:var(--ink);word-break:normal;overflow-wrap:break-word;text-align:justify;text-justify:inter-character;text-align-last:left}
 .src{margin:30px 0 0;padding-top:12px;border-top:1px solid var(--rule2)}
@@ -300,7 +293,7 @@ body{
   background:var(--paper);border:1px solid var(--rule2);border-radius:3px;
   padding:11px 12px;margin:0 0 7px;transition:border-color .12s;
 }
-.opt:active{border-color:var(--terra);background:var(--terra-soft)}
+.opt:active{border-color:var(--sky);background:var(--terra-soft)}
 .opt-go{font-size:10px;letter-spacing:.1em;color:var(--terra);text-transform:uppercase}
 .bar{position:relative;display:block;border:1px solid var(--rule);border-radius:3px;background:var(--paper);margin:0 0 7px;overflow:hidden}
 .bar .fill{position:absolute;top:0;bottom:0;left:0;background:var(--terra-soft);transition:width .3s}
@@ -376,11 +369,11 @@ fieldset.fl legend{padding:0;margin-bottom:6px}
   color:var(--ink);cursor:pointer;word-break:keep-all}
 .chk input[type="checkbox"]{
   flex:0 0 auto;width:19px;height:19px;margin:1px 0 0;padding:0;border-radius:2px;
-  accent-color:var(--terra);cursor:pointer;
+  accent-color:var(--sky);cursor:pointer;
 }
 .sform .fl input{margin-top:2px}
 .sub-cons{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);font-size:13.2px;color:var(--soft)}
-.sub-done{border-color:var(--terra);box-shadow:inset 0 0 0 1px var(--ring)}
+.sub-done{border-color:var(--sky);box-shadow:inset 0 0 0 1px var(--ring)}
 .sub-done-t{font-family:Hahmlet,'Nanum Myeongjo',Georgia,serif;font-weight:600;font-size:19px;
   letter-spacing:-.02em;line-height:1.38;margin:0 0 6px;color:var(--ink)}
 .sub-done-d{font-size:14px;line-height:1.7;color:var(--soft);margin:0 0 12px;word-break:keep-all}
@@ -406,7 +399,7 @@ fieldset.fl legend{padding:0;margin-bottom:6px}
   transform:translate(-50%,14px);opacity:0;pointer-events:none;
   background:var(--navy);color:var(--paper);font-size:13px;font-weight:600;letter-spacing:-.01em;
   padding:10px 16px;border-radius:20px;z-index:60;transition:opacity .18s,transform .18s;
-  box-shadow:0 6px 22px rgba(0,0,0,.22);max-width:86vw;text-align:center;
+  box-shadow:0 6px 22px rgba(15,23,42,.18);max-width:86vw;text-align:center;
 }
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
@@ -444,7 +437,7 @@ h1,h2,h3,h4,
   <main id="view"></main>
 <!-- SEO:NOSCRIPT:START -->
 <noscript>
-<style>.ns-index{max-width:1060px;margin:0 auto;padding:18px clamp(14px,4.2vw,26px);font-family:Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#1a2231;line-height:1.65}.ns-index h2{font-size:18px;margin:0 0 10px;letter-spacing:-.02em}.ns-index .ns-kicker{font-size:12.5px;color:#6b7280;margin:0 0 12px}.ns-index ul{list-style:none;padding:0;margin:0}.ns-index li{padding:10px 0;border-bottom:1px solid #e5e7eb}.ns-index a{color:#16263f;font-weight:600;text-decoration:none}.ns-index .ns-meta{display:block;font-size:12px;color:#6b7280;margin-top:2px}</style>
+<style>.ns-index{max-width:1060px;margin:0 auto;padding:18px clamp(14px,4.2vw,26px);font-family:Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#111827;line-height:1.65}.ns-index h2{font-size:18px;margin:0 0 10px;letter-spacing:-.02em}.ns-index .ns-kicker{font-size:12.5px;color:#6b7280;margin:0 0 12px}.ns-index ul{list-style:none;padding:0;margin:0}.ns-index li{padding:10px 0;border-bottom:1px solid #e5eef7}.ns-index a{color:#1d4ed8;font-weight:600;text-decoration:none}.ns-index .ns-meta{display:block;font-size:12px;color:#6b7280;margin-top:2px}</style>
 <div class="ns-index" aria-label="온담저널 기사 목록">
   <p class="ns-kicker">온담저널 · 기사 목록</p>
   <h2>오늘의 지면 · 기사 49편</h2>
