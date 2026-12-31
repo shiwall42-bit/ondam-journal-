@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://ondamjournal.kr/articles/a59.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>온담저널</news:name>
+        <news:language>ko</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-31T15:05:00+09:00</news:publication_date>
+      <news:title>기초연금 38만원 확정? 법안도 고시도 없다</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://ondamjournal.kr/articles/a58.html</loc>
     <news:news>
       <news:publication>
@@ -31,28 +42,6 @@
       </news:publication>
       <news:publication_date>2026-12-30T07:05:00+09:00</news:publication_date>
       <news:title>[기획③] 대기업 들어오면 돌봄 좋아질까…남은 숙제 3가지</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://ondamjournal.kr/articles/a55.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>온담저널</news:name>
-        <news:language>ko</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-29T15:05:00+09:00</news:publication_date>
-      <news:title>[기획②] 시장 168조라는데…기업들이 요양서 돈 못 버는 이유</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://ondamjournal.kr/articles/a54.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>온담저널</news:name>
-        <news:language>ko</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-29T09:25:00+09:00</news:publication_date>
-      <news:title>[기획①] 분유·렌털·호텔까지…국내 기업들 왜 요양에 몰리나</news:title>
     </news:news>
   </url>
 </urlset>
