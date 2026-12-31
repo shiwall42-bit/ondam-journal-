@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://ondamjournal.kr/articles/a60.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>온담저널</news:name>
+        <news:language>ko</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-01T07:05:00+09:00</news:publication_date>
+      <news:title>실버타운 계속 거주…새해에도 공포 전이다</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://ondamjournal.kr/articles/a59.html</loc>
     <news:news>
       <news:publication>
@@ -31,17 +42,6 @@
       </news:publication>
       <news:publication_date>2026-12-30T15:05:00+09:00</news:publication_date>
       <news:title>건보공단 5192억 초과…장기요양보험료는 오른다</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://ondamjournal.kr/articles/a56.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>온담저널</news:name>
-        <news:language>ko</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T07:05:00+09:00</news:publication_date>
-      <news:title>[기획③] 대기업 들어오면 돌봄 좋아질까…남은 숙제 3가지</news:title>
     </news:news>
   </url>
 </urlset>
