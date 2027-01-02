@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://ondamjournal.kr/articles/a63.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>온담저널</news:name>
+        <news:language>ko</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-02T15:05:00+09:00</news:publication_date>
+      <news:title>적격률 98.8%인데…요양기관 1489곳 문 닫았다</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://ondamjournal.kr/articles/a62.html</loc>
     <news:news>
       <news:publication>
@@ -31,17 +42,6 @@
       </news:publication>
       <news:publication_date>2027-01-01T07:05:00+09:00</news:publication_date>
       <news:title>실버타운 계속 거주…새해에도 공포 전이다</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://ondamjournal.kr/articles/a59.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>온담저널</news:name>
-        <news:language>ko</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-31T15:05:00+09:00</news:publication_date>
-      <news:title>기초연금 38만원 확정? 법안도 고시도 없다</news:title>
     </news:news>
   </url>
 </urlset>
